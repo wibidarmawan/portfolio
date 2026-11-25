@@ -1,26 +1,583 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@plugin "@tailwindcss/typography";
 
 @theme inline {
+  /* Code Morph world */
+  --font-sans: var(--font-geist-sans);
+  --font-heading: var(--font-geist-sans);
+  --font-geist: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-night: #0a0a0a;
+  --color-panel: #111111;
+  --color-line: #262626;
+  --color-fog: #a1a1a1;
+  --color-snow: #ededed;
+  --color-ios: #0a84ff;
+  --color-android: #3ddc84;
+  --color-web: #f5a524;
+  --color-danger: #ff6b6b;
+
+  /* shadcn/ui tokens, mapped onto the same dark palette */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card: #111111;
+  --card-foreground: #ededed;
+  --popover: #111111;
+  --popover-foreground: #ededed;
+  --primary: #ededed;
+  --primary-foreground: #0a0a0a;
+  --secondary: #161616;
+  --secondary-foreground: #ededed;
+  --muted: #161616;
+  --muted-foreground: #a1a1a1;
+  --accent: #161616;
+  --accent-foreground: #ededed;
+  --destructive: #ff6b6b;
+  --border: #262626;
+  --input: #262626;
+  --ring: #ededed;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: dark;
+    background: #0a0a0a;
+    scroll-behavior: smooth;
+    scrollbar-color: #333 #0a0a0a;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: rgba(10, 132, 255, 0.45);
+    color: #fff;
+  }
+  input,
+  textarea {
+    caret-color: #0a84ff;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+  :focus-visible {
+    outline: 2px solid #ededed;
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Long-form MDX (project write-ups and blog posts): the typography plugin's
+   spacing in the Code Morph palette. Unlayered on purpose, so it wins over .prose. */
+.writeup {
+  --tw-prose-body: #cfcfcf;
+  --tw-prose-headings: #ededed;
+  --tw-prose-lead: #a1a1a1;
+  --tw-prose-links: #ededed;
+  --tw-prose-bold: #ededed;
+  --tw-prose-counters: #a1a1a1;
+  --tw-prose-bullets: #5a5a5a;
+  --tw-prose-hr: #262626;
+  --tw-prose-quotes: #ededed;
+  --tw-prose-quote-borders: #262626;
+  --tw-prose-captions: #a1a1a1;
+  --tw-prose-kbd: #ededed;
+  --tw-prose-code: #ededed;
+  --tw-prose-pre-code: #d4d4d4;
+  --tw-prose-pre-bg: #111111;
+  --tw-prose-th-borders: #3a3a3a;
+  --tw-prose-td-borders: #262626;
+  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.writeup :where(h2, h3, h4) {
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  font-weight: 600;
+}
+.writeup :where(h2) {
+  margin-top: 2.75rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.writeup :where(a) {
+  font-weight: 500;
+}
+.writeup :where(pre) {
+  border: 1px solid #262626;
+  border-radius: 0.75rem;
+  font-family: var(--font-geist-mono);
+}
+.writeup :where(img, video) {
+  border-radius: 0.75rem;
+  border: 1px solid #262626;
+}
+.writeup :where(code):not(:where(pre *))::before,
+.writeup :where(code):not(:where(pre *))::after {
+  content: none;
+}
+.writeup :where(code):not(:where(pre *)) {
+  font-family: var(--font-geist-mono);
+  font-size: 0.875em;
+  font-weight: 500;
+  padding: 0.1em 0.35em;
+  border-radius: 0.35em;
+  background: #1a1a1a;
+  border: 1px solid #262626;
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────
+   Taste Skill's motion layer (design-taste-frontend, references/motion.md), with one
+   deliberate departure at the owner's request: every home section has a scroll effect,
+   where the skill allows one or two. It moves in these places:
+   1. every page's hero enters once a visit (word masks, then what follows, the panel settling);
+   2. scroll: on home every section (below), on projects counter-rolls and on contact
+      liquid-type (kit moments from public/assets, mounted by KitMount);
+   3. the hover and press layer on every link, button and linked card.
+   No glows, tilts or timed tabs. Transform, scale and opacity only (a hover also changes
+   colours), no curve passes its mark. Reduced motion: everything stands, colours still change. */
+:root {
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-card-in: 180ms;
+  --m-slide: 240ms;
+  --m-field: 140ms;
+  /* One UI ease-out; a settle for entrances; in-out only for travel. */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Taste Skill kit tokens. The dealt scene and moments (public/assets/scenes,
+   public/assets/moments, loaded by KitMount) read these names; they map onto the
+   Code Morph palette. --accent is scoped, since shadcn already owns it on :root. */
+:root {
+  --bg: #0a0a0a;
+  --ink: #ededed;
+  --muted: #a1a1a1;
+  --surface: #111111;
+  --line: #262626;
+  --font-display: var(--font-geist-sans);
+  --display-weight: 600;
+  --display-tracking: -0.04em;
+  --t-h1: clamp(2.5rem, 5.6vw, 4.25rem);
+  --t-lead: 1.125rem;
+  --t-small: 0.875rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-7: 2rem;
+  --container: 72rem;
+  --pad: 1.25rem;
+  --section: 6rem;
+  --nav-h: 104px;
+  --r-lg: 12px;
+  --p-inv-bg: #ededed;
+  --p-inv-ink: #0a0a0a;
+  --p-inv-muted: #5a5a5a;
+}
+@media (min-width: 640px) {
+  :root {
+    --nav-h: 64px;
+  }
+}
+@media (min-width: 768px) {
+  :root {
+    --pad: 2rem;
+  }
+}
+[data-moment],
+[data-big-scene] {
+  --accent: #0a84ff;
+}
+
+/* 1. The hero's entrance ------------------------------------------------
+   The inline script in layout.tsx adds html.m-enter on a full load (not under
+   reduced motion) and html.m-enter-done at 700ms. Only while m-enter is on and
+   before HeroEnter takes over are the words held under their masks. Without
+   script the hero stands as written; if script is later than 700ms the words
+   fade in by CSS alone. HeroEnter sets --line on each word and .is-entering on
+   the section, then .is-entered once it stands. */
+.m-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.m-w-in {
+  display: inline-block;
+}
+@keyframes m-word {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes m-follow {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes m-settle {
+  from {
+    transform: scale(0.98);
+  }
+}
+@keyframes m-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .m-enter:not(.m-enter-done) [data-enter]:not(.is-entering, .is-entered) .m-w-in {
+    transform: translateY(110%);
+  }
+  .m-enter:not(.m-enter-done) [data-enter]:not(.is-entering, .is-entered) .m-follow {
+    opacity: 0;
+  }
+  .m-enter:not(.m-enter-done) [data-enter]:not(.is-entering, .is-entered) .m-settle {
+    transform: scale(0.98);
+  }
+  /* Lines 80ms apart; what follows fades up 12px, 60ms apart, from the moment
+     the last line is half way up. */
+  [data-enter].is-entering .m-w-in {
+    animation: m-word 700ms var(--m-ease-enter) calc(var(--line, 0) * 80ms) both;
+  }
+  [data-enter].is-entering .m-follow {
+    animation: m-follow 520ms var(--m-ease-enter) calc(var(--m-follow-at, 350ms) + var(--f, 0) * 60ms) both;
+  }
+  /* The panel is never hidden and never fades: it settles from .98 as one block. */
+  [data-enter].is-entering .m-settle {
+    animation: m-settle 900ms var(--m-ease-enter) both;
+  }
+  /* Script later than the 700ms mark: fade, no masks. */
+  .m-enter-done [data-enter]:not(.is-entering, .is-entered) :is(.m-w-in, .m-follow) {
+    animation: m-fade 400ms ease-out both;
+  }
+  .m-enter-done [data-enter]:not(.is-entering, .is-entered) .m-settle {
+    animation: m-settle 900ms var(--m-ease-enter) both;
+  }
+}
+
+/* 2. Scroll. Every home section answers the scrollbar, scrubbed so it runs back on
+   the way up. Two are Taste Skill's kit moments (public/assets/moments, mounted by
+   KitMount; their tokens are at the top of this block): iris-opens on Shipped and
+   word-highlight on the closing statement. The rest read --p from <Scrub> (0 to 1),
+   and only under .is-scrub, so without script or under reduced motion each section
+   stands finished. Transform and opacity only. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: as it leaves, the words lift away and dim; the panel sinks back a little. */
+  .is-scrub > .m-exit-text {
+    transform: translate3d(0, calc(var(--p) * -64px), 0);
+    opacity: calc(1 - var(--p) * 0.7);
+  }
+  .is-scrub > .m-exit-panel {
+    transform: translate3d(0, calc(var(--p) * -24px), 0) scale(calc(1 - var(--p) * 0.05));
+    transform-origin: 50% 0;
+    opacity: calc(1 - var(--p) * 0.5);
+  }
+
+  /* Experience: the rail fills; each role lights as the tip reaches its top (--at). */
+  .is-scrub .m-rail-fill {
+    transform-origin: 50% 0;
+    transform: scaleY(var(--p));
+  }
+  .is-scrub .m-role {
+    --k: clamp(0, calc((var(--p) - var(--at, 0)) * 20 + 1), 1);
+  }
+  .is-scrub .m-role-node {
+    opacity: var(--k);
+    transform: scale(calc(0.4 + var(--k) * 0.6));
+  }
+  .is-scrub .m-role-dot {
+    opacity: calc(0.35 + var(--k) * 0.65);
+  }
+  .is-scrub .m-role-body {
+    opacity: calc(0.45 + var(--k) * 0.55);
+    transform: translate3d(calc((1 - var(--k)) * 12px), 0, 0);
+  }
+
+  /* Toolkit: three platforms, then the rows, one after another (--i 0 to 5). */
+  .is-scrub :is(.m-step, .m-row) {
+    --k: clamp(0, calc((var(--p) - var(--i, 0) * 0.12) * 2.5), 1);
+  }
+  .is-scrub .m-step-line {
+    transform-origin: 0 50%;
+    transform: scaleX(var(--k));
+  }
+  .is-scrub .m-step > :not(.m-step-line) {
+    opacity: calc(0.3 + var(--k) * 0.7);
+    transform: translate3d(0, calc((1 - var(--k)) * 16px), 0);
+  }
+  .is-scrub .m-row {
+    opacity: calc(0.15 + var(--k) * 0.85);
+    transform: translate3d(calc((1 - var(--k)) * -24px), 0, 0);
+  }
+}
+
+
+/* 3. The hover and press layer --------------------------------------------
+   Hover moves only for a fine pointer; keyboard focus shows the same state.
+   Buttons (.press): the fill steps toward the ink, the box steps up 1px; a press
+   sinks it 1px below rest and scales .985. Page CSS never sets a .press transform. */
+.press {
+  transition:
+    transform var(--m-out) var(--ease),
+    background-color var(--m-out) var(--ease),
+    border-color var(--m-out) var(--ease),
+    border-radius var(--m-out) var(--ease),
+    color var(--m-out) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .press:hover:not(:disabled) {
+    transform: translateY(-1px);
+    transition-duration: var(--m-in);
+  }
+}
+.press:focus-visible {
+  transform: translateY(-1px);
+}
+.press:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--m-press);
+}
+
+/* Arrows: 3px toward where they lead, then settle back. */
+.m-arrow,
+.m-arrow-back {
+  transition: transform var(--m-out) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .m-arrow {
+    transform: translateX(3px);
+    transition-duration: var(--m-in);
+  }
+  .group:hover .m-arrow-back {
+    transform: translateX(-3px);
+    transition-duration: var(--m-in);
+  }
+}
+.group:focus-visible .m-arrow {
+  transform: translateX(3px);
+}
+.group:focus-visible .m-arrow-back {
+  transform: translateX(-3px);
+}
+
+/* Nav and footer words rest bare, brighten and draw a 1px line 4px under the
+   word, left to right, leaving to the right. The current page wears a still 2px bar. */
+.m-uline {
+  padding-bottom: 4px;
+  margin-bottom: -4px;
+  background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1px;
+  transition:
+    background-size var(--m-out) var(--ease),
+    color var(--m-out) var(--ease);
+}
+:is(a:hover, a:focus-visible) > .m-uline,
+a.m-uline:is(:hover, :focus-visible) {
+  background-position: left bottom;
+  background-size: 100% 1px;
+  transition-duration: var(--m-in);
+}
+[aria-current="page"] > .m-uline,
+.m-uline[aria-current="page"] {
+  background-position: left bottom;
+  background-size: 100% 2px;
+  transition: none;
+}
+
+/* Links in running text rest on a faint hairline; an ink line draws over it. */
+.m-link,
+.writeup :where(a) {
+  text-decoration: none;
+  background:
+    linear-gradient(#ededed, #ededed) no-repeat right bottom / 0 1px,
+    linear-gradient(#5a5a5a, #5a5a5a) no-repeat left bottom / 100% 1px;
+  padding-bottom: 1px;
+  transition: background-size var(--m-out) var(--ease);
+}
+:is(a:hover, a:focus-visible) .m-link,
+a.m-link:is(:hover, :focus-visible),
+.writeup :where(a):is(:hover, :focus-visible) {
+  background-position:
+    left bottom,
+    left bottom;
+  background-size:
+    100% 1px,
+    100% 1px;
+  transition-duration: var(--m-in);
+}
+
+/* A card with a link lifts 2px and its border darkens a step. A card without one never moves. */
+.m-card {
+  transition:
+    transform var(--m-out) var(--ease),
+    border-color var(--m-out) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .m-card:hover {
+    transform: translateY(-2px);
+    border-color: #3a3a3a;
+    transition-duration: var(--m-card-in);
+  }
+}
+.m-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: #3a3a3a;
+}
+
+/* Fields: the action border and a 3px soft ring. */
+.m-field {
+  transition:
+    border-color var(--m-field) var(--ease),
+    box-shadow var(--m-field) var(--ease);
+}
+.m-field:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(237 237 237 / 0.14);
+}
+.m-field:focus:not([aria-invalid="true"]) {
+  border-color: #a1a1a1;
+}
+
+/* Tabs (the live code panel, click only): one indicator travels by transform alone. */
+.m-tab-ind {
+  transition:
+    transform var(--m-slide) var(--m-ease-io),
+    background-color var(--m-slide) var(--m-ease-io);
+}
+
+/* A click swap: the panel and a label change in 200ms at most. */
+.m-swap {
+  animation: m-fade 200ms var(--ease) both;
+}
+
+/* The contact form's success check draws itself as the panel arrives. */
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+.draw path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: draw 520ms var(--ease) 180ms forwards;
+}
+.pop {
+  animation: pop-in 420ms var(--m-ease-enter) both;
+}
+
+/* Page to page: the old page fades out fast, the new one fades in.
+   Titles on both pages (a post in the list and on its page) morph. */
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+::view-transition-old(.page-out) {
+  animation: vt-out 140ms var(--ease) both;
+}
+::view-transition-new(.page-in) {
+  animation: m-fade 300ms var(--m-ease-enter) 70ms both;
+}
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--m-ease-enter);
+}
+
+/* Reduced motion: colours still change, a press shows as a deeper tone, the
+   underline appears without travelling, the indicator jumps, the moment shows
+   its finished state. The hero stands as written (the rules above sit behind
+   prefers-reduced-motion: no-preference). */
+@media (prefers-reduced-motion: reduce) {
+  .press,
+  .m-card,
+  .m-arrow,
+  .m-arrow-back {
+    transition-property: background-color, border-color, color;
+  }
+  .press:is(:hover, :focus-visible, :active),
+  .m-card:is(:hover, :focus-visible),
+  .group:is(:hover, :focus-visible) :is(.m-arrow, .m-arrow-back) {
+    transform: none;
+  }
+  .press:active:not(:disabled) {
+    filter: brightness(0.9);
+  }
+  .m-uline,
+  .m-link,
+  .writeup :where(a) {
+    transition-property: color;
+  }
+  .m-tab-ind {
+    transition: none;
+  }
+  .m-swap,
+  .pop {
+    animation: m-fade 120ms ease-out both;
+  }
+  .draw path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  ::view-transition-old(.page-out) {
+    animation: vt-out 70ms ease-out both;
+  }
+  ::view-transition-new(.page-in) {
+    animation: m-fade 130ms ease-out 70ms both;
+  }
+  ::view-transition-group(.morph) {
+    animation-duration: 0s;
+  }
 }

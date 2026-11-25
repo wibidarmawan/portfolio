@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-24T13:00:00Z",
+  "title": "Design System: Christianto W. Darmawan",
+  "extensions": {
+    "colorMeta": {
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(22% 0 0)",
+          "oklch(30% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(22% 0 0)",
+          "oklch(30% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(22% 0 0)",
+          "oklch(30% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(22% 0 0)",
+          "oklch(30% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(22% 0 0)",
+          "oklch(30% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "rule-dim": {
+        "role": "neutral",
+        "displayName": "Rule Dim",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(22% 0 0)",
+          "oklch(30% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "Dim",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(22% 0 0)",
+          "oklch(30% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "fog": {
+        "role": "neutral",
+        "displayName": "Fog",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(22% 0 0)",
+          "oklch(30% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "prose": {
+        "role": "neutral",
+        "displayName": "Prose",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(22% 0 0)",
+          "oklch(30% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "snow": {
+        "role": "primary",
+        "displayName": "Snow",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(22% 0 0)",
+          "oklch(30% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Pure White",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(22% 0 0)",
+          "oklch(30% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "ios": {
+        "role": "secondary",
+        "displayName": "iOS Blue",
+        "tonalRamp": [
+          "oklch(15% 0.07 255)",
+          "oklch(25% 0.12 255)",
+          "oklch(35% 0.17 255)",
+          "oklch(47% 0.2 255)",
+          "oklch(60% 0.2 255)",
+          "oklch(72% 0.16 255)",
+          "oklch(84% 0.1 255)",
+          "oklch(95% 0.04 255)"
+        ]
+      },
+      "android": {
+        "role": "secondary",
+        "displayName": "Android Green",
+        "tonalRamp": [
+          "oklch(15% 0.066 155)",
+          "oklch(25% 0.114 155)",
+          "oklch(35% 0.162 155)",
+          "oklch(47% 0.19 155)",
+          "oklch(60% 0.19 155)",
+          "oklch(72% 0.152 155)",
+          "oklch(84% 0.095 155)",
+          "oklch(95% 0.038 155)"
+        ]
+      },
+      "web": {
+        "role": "secondary",
+        "displayName": "Web Amber",
+        "tonalRamp": [
+          "oklch(15% 0.059 72)",
+          "oklch(25% 0.102 72)",
+          "oklch(35% 0.145 72)",
+          "oklch(47% 0.17 72)",
+          "oklch(60% 0.17 72)",
+          "oklch(72% 0.136 72)",
+          "oklch(84% 0.085 72)",
+          "oklch(95% 0.034 72)"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Error Coral",
+        "tonalRamp": [
+          "oklch(15% 0.063 25)",
+          "oklch(25% 0.108 25)",
+          "oklch(35% 0.153 25)",
+          "oklch(47% 0.18 25)",
+          "oklch(60% 0.18 25)",
+          "oklch(72% 0.144 25)",
+          "oklch(84% 0.09 25)",
+          "oklch(95% 0.036 25)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name in the home hero; the closing contact statement shares this voice at a smaller clamp."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "h1 of every inner page and the 404."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings: Experience, Shipped, Toolkit, Write-ups."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Company names, card titles, list-entry titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero sentence and page ledes."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Bullets, toolkit copy, button labels at 500."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav links, form labels, small links."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "MDX write-ups and blog posts, max 68ch."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Dates, periods, stack lists, reading time, file names, draft badge."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "The code morph panel and code blocks in prose."
+      }
+    },
+    "shadows": [
+      {
+        "name": "code-panel-lift",
+        "value": "0 24px 60px -20px rgba(0,0,0,0.8)",
+        "purpose": "The code panel only. No other element has a drop shadow."
+      },
+      {
+        "name": "code-panel-glow",
+        "value": "iOS blue #0a84ff at opacity 0.25, filter blur(64px), inset -40px (-64px from md), mask radial-gradient(closest-side, #000 20%, transparent)",
+        "purpose": "The one coloured glow on the site, behind the code panel only."
+      },
+      {
+        "name": "spotlight",
+        "value": "radial-gradient(360px circle at var(--x) var(--y), rgba(255,255,255,0.07), transparent 70%)",
+        "purpose": "Pointer-following hover light inside spotlight cards."
+      },
+      {
+        "name": "nav-glass",
+        "value": "background rgba(10,10,10,0.75); backdrop-filter: blur(12px)",
+        "purpose": "Sticky nav over scrolling content."
+      }
+    ],
+    "motion": [
+      {
+        "name": "morph-cycle",
+        "value": "5000ms",
+        "purpose": "Code morph auto-advance interval; pauses on hover/focus, off-screen or hidden tab; stops after a tab click or arrow key."
+      },
+      {
+        "name": "morph-line",
+        "value": "350ms cubic-bezier(0.16, 1, 0.3, 1); from opacity 0, blur(6px), translateY(4px)",
+        "purpose": "Each code line entering on a switch."
+      },
+      {
+        "name": "morph-stagger",
+        "value": "35ms per line",
+        "purpose": "Line stagger in the code morph."
+      },
+      {
+        "name": "morph-underline",
+        "value": "shared layout animation (motion layoutId)",
+        "purpose": "Platform-coloured tab underline sliding between tabs."
+      },
+      {
+        "name": "spotlight-fade",
+        "value": "300ms opacity",
+        "purpose": "Spotlight fade-in on card hover."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.97) on :active",
+        "purpose": "Preview button press in the code morph stage."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "No auto-cycle, no line animation, no sliding underline, no arrow nudges, no smooth scroll; manual tabs still work."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one bright action per cluster: Contact me, Send a message.",
+      "html": "<button class=\"ds-btn-primary\">Contact me <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: none; border-radius: 12px; background: #ededed; color: #0a0a0a; font-family: Geist, sans-serif; font-size: 0.9375rem; font-weight: 500; cursor: pointer; transition: background-color 150ms; } .ds-btn-primary:hover { background: #ffffff; } .ds-btn-primary:focus-visible { outline: 2px solid #ededed; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Panel-filled companion to the primary: View projects, email, phone.",
+      "html": "<button class=\"ds-btn-secondary\">View projects</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: 1px solid #262626; border-radius: 12px; background: #111111; color: #ededed; font-family: Geist, sans-serif; font-size: 0.9375rem; font-weight: 500; cursor: pointer; transition: background-color 150ms, border-color 150ms; } .ds-btn-secondary:hover { border-color: #3a3a3a; background: #161616; } .ds-btn-secondary:focus-visible { outline: 2px solid #ededed; outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-cta",
+      "description": "Sticky glass bar: wordmark, four links, white Contact CTA.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\">Christianto W. Darmawan</a><div class=\"ds-nav-right\"><a class=\"ds-nav-link\" aria-current=\"page\" href=\"#\">About</a><a class=\"ds-nav-link\" href=\"#\">Projects</a><a class=\"ds-nav-link\" href=\"#\">Blog</a><a class=\"ds-nav-link\" href=\"#\">Contact</a><a class=\"ds-nav-cta\" href=\"#\">Contact</a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; padding: 0 32px; background: rgba(10,10,10,0.75); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(38,38,38,0.8); font-family: Geist, sans-serif; } .ds-nav-mark { color: #ededed; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; } .ds-nav-right { display: flex; align-items: center; gap: 24px; } .ds-nav-link { color: #a1a1a1; font-size: 0.875rem; text-decoration: none; transition: color 150ms; } .ds-nav-link:hover, .ds-nav-link[aria-current=page] { color: #ededed; } .ds-nav-cta { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 12px; background: #ededed; color: #0a0a0a; font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: background-color 150ms; } .ds-nav-cta:hover { background: #ffffff; } .ds-nav a:focus-visible { outline: 2px solid #ededed; outline-offset: 3px; border-radius: 6px; }"
+    },
+    {
+      "name": "Platform Chip",
+      "kind": "chip",
+      "refersTo": "chip-platform",
+      "description": "Hairline pill naming a platform with its dot, then the stack.",
+      "html": "<span class=\"ds-chip\"><span class=\"ds-dot\" style=\"background:#0a84ff\"></span><span class=\"ds-chip-name\">iOS</span>Swift, SwiftUI, MVVM</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border: 1px solid #262626; border-radius: 9999px; color: #a1a1a1; font-family: Geist, sans-serif; font-size: 0.75rem; } .ds-chip-name { color: #ededed; } .ds-dot { width: 6px; height: 6px; border-radius: 9999px; }"
+    },
+    {
+      "name": "Stack Chip",
+      "kind": "chip",
+      "refersTo": "chip-stack",
+      "description": "One technology per chip under each project row, in Geist Mono.",
+      "html": "<span class=\"ds-stack\">Swift</span> <span class=\"ds-stack\">SwiftUI</span> <span class=\"ds-stack\">Fastlane</span>",
+      "css": ".ds-stack { display: inline-block; padding: 4px 8px; border: 1px solid #262626; border-radius: 9.6px; background: #111111; color: #a1a1a1; font-family: 'Geist Mono', monospace; font-size: 0.75rem; }"
+    },
+    {
+      "name": "Topic Chip",
+      "kind": "chip",
+      "refersTo": "chip-topic",
+      "description": "Radio pill on the contact form; selected fills snow.",
+      "html": "<span class=\"ds-topic ds-topic-on\">Full-time role</span> <span class=\"ds-topic\">Freelance project</span>",
+      "css": ".ds-topic { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 1px solid #262626; border-radius: 9999px; color: #a1a1a1; font-family: Geist, sans-serif; font-size: 0.875rem; cursor: pointer; transition: color 150ms; } .ds-topic:hover { color: #ededed; } .ds-topic-on { border-color: #ededed; background: #ededed; color: #0a0a0a; } .ds-topic-on:hover { color: #0a0a0a; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Night-filled field inside the panel form; coral border when invalid.",
+      "html": "<label class=\"ds-label\" for=\"ds-email\">Email</label><input id=\"ds-email\" class=\"ds-input\" placeholder=\"you@company.com\" />",
+      "css": ".ds-label { display: block; margin-bottom: 8px; color: #ededed; font-family: Geist, sans-serif; font-size: 0.875rem; font-weight: 500; } .ds-input { width: 100%; padding: 10px 14px; border: 1px solid #262626; border-radius: 12px; background: #0a0a0a; color: #ededed; caret-color: #0a84ff; font-family: Geist, sans-serif; font-size: 0.9375rem; transition: border-color 150ms; } .ds-input::placeholder { color: #8a8a8a; } .ds-input:hover { border-color: #3a3a3a; } .ds-input:focus { border-color: #5a5a5a; outline: none; } .ds-input:focus-visible { outline: 2px solid #ededed; outline-offset: 2px; } .ds-input[aria-invalid=true] { border-color: #ff6b6b; }"
+    },
+    {
+      "name": "Spotlight Card",
+      "kind": "card",
+      "refersTo": "card-panel",
+      "description": "Shipped-app card lit by a pointer-following radial on hover.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-top\"><span class=\"ds-card-plat\"><span class=\"ds-card-dot\"></span>iOS</span><span class=\"ds-card-date\">Jun 2025 - now</span></div><h3 class=\"ds-card-title\">National news app</h3><p class=\"ds-card-co\">Tribun Network</p><p class=\"ds-card-stack\">Swift, SwiftUI, MVVM, Fastlane</p></div>",
+      "css": ".ds-card { position: relative; overflow: hidden; padding: 24px; border: 1px solid #262626; border-radius: 16.8px; background: #111111; color: #ededed; font-family: Geist, sans-serif; transition: border-color 150ms; } .ds-card::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(360px circle at 50% 0%, rgba(255,255,255,0.07), transparent 70%); transition: opacity 300ms; } .ds-card:hover { border-color: #3a3a3a; } .ds-card:hover::before { opacity: 1; } .ds-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; font-size: 0.875rem; } .ds-card-plat { display: inline-flex; align-items: center; gap: 8px; } .ds-card-dot { width: 8px; height: 8px; border-radius: 9999px; background: #0a84ff; } .ds-card-date { font-family: 'Geist Mono', monospace; font-size: 0.75rem; color: #a1a1a1; } .ds-card-title { margin: 0; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; } .ds-card-co { margin: 8px 0 0; font-size: 0.875rem; color: #a1a1a1; } .ds-card-stack { margin: 16px 0 0; font-family: 'Geist Mono', monospace; font-size: 0.75rem; color: #8a8a8a; } @media (prefers-reduced-motion: reduce) { .ds-card::before { transition: none; } }"
+    },
+    {
+      "name": "Code Morph Panel",
+      "kind": "custom",
+      "refersTo": "card-panel",
+      "description": "Signature: platform tabs, code, and a live preview stage, under the one blue glow.",
+      "html": "<div class=\"ds-morph\"><div class=\"ds-morph-tabs\"><button class=\"ds-morph-tab ds-on\"><span><i style=\"background:#0a84ff\"></i>iOS · SwiftUI</span><small>since 2021</small></button><button class=\"ds-morph-tab\"><span><i style=\"background:#3ddc84\"></i>Android</span><small>since 2021</small></button><button class=\"ds-morph-tab\"><span><i style=\"background:#f5a524\"></i>Web</span><small>since 2024</small></button></div><div class=\"ds-morph-file\"><span>SaveButton.swift</span><span>Example code</span></div><pre class=\"ds-morph-code\"><span class=\"n\">1</span><span class=\"k\">struct</span> <span class=\"t\">SaveButton</span>: <span class=\"t\">View</span> {\n<span class=\"n\">2</span>    <span class=\"a\">@Binding</span> <span class=\"k\">var</span> isSaved: <span class=\"t\">Bool</span>\n<span class=\"n\">3</span>}</pre><div class=\"ds-morph-stage\"><button class=\"ds-morph-ios\">Save article</button><small>Live on iOS. Tap to try.</small></div></div>",
+      "css": ".ds-morph { overflow: hidden; border: 1px solid #262626; border-radius: 16.8px; background: rgba(17,17,17,0.95); box-shadow: 0 24px 60px -20px rgba(0,0,0,0.8), 0 0 80px -10px rgba(10,132,255,0.25); color: #ededed; font-family: Geist, sans-serif; } .ds-morph-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #262626; } .ds-morph-tab { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 20px; border: none; background: none; color: #a1a1a1; font: 500 0.875rem Geist, sans-serif; text-align: left; cursor: pointer; transition: color 150ms; } .ds-morph-tab:hover, .ds-morph-tab.ds-on { color: #ededed; } .ds-morph-tab.ds-on { box-shadow: inset 0 -1px 0 #0a84ff; } .ds-morph-tab span { display: flex; align-items: center; gap: 8px; } .ds-morph-tab i { width: 6px; height: 6px; border-radius: 9999px; } .ds-morph-tab small { font: 400 0.75rem 'Geist Mono', monospace; color: #a1a1a1; } .ds-morph-file { display: flex; justify-content: space-between; padding: 8px 20px; border-bottom: 1px solid rgba(38,38,38,0.7); font: 0.75rem 'Geist Mono', monospace; color: #a1a1a1; } .ds-morph-code { margin: 0; padding: 16px 20px; font: 0.875rem/1.7 'Geist Mono', monospace; color: #d4d4d4; } .ds-morph-code .n { display: inline-block; width: 1.75rem; color: #4a4a4a; } .ds-morph-code .k { color: #c792ea; } .ds-morph-code .t { color: #82aaff; } .ds-morph-code .a { color: #f78c6c; } .ds-morph-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px 16px; border-top: 1px solid #262626; background-color: #0a0a0a; background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px); background-size: 14px 14px; } .ds-morph-stage small { font-size: 0.75rem; color: #a1a1a1; } .ds-morph-ios { height: 52px; min-width: 176px; padding: 0 24px; border: none; border-radius: 14px; background: #0a84ff; color: #fff; font: 600 1.0625rem Geist, sans-serif; cursor: pointer; transition: transform 150ms; } .ds-morph-ios:active { transform: scale(0.97); } .ds-morph button:focus-visible { outline: 2px solid #ededed; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Code Morph",
+    "overview": "The site is a dark editor at night: a near-black ground, hairline borders, and type that stays quiet so the code can talk. Its single loud moment is on the first screen, where one small real component (a Save button) is shown in SwiftUI, Kotlin and Vue, morphing line by line between the three while a live preview below renders it in each platform's own button style. Range is proven by the artifact, not claimed in copy.\n\nEverything else is restraint. Surfaces are flat panels separated by 1px hairlines; colour is almost entirely greyscale; the three platform hues appear only where a platform is being named. Depth comes from one soft blue glow and one drop shadow, both on the code panel and nowhere else. Density is generous: wide section padding, a single 72rem column, and long-form writing held to 68ch.\n\nThe system refuses the gradient-headline-over-card-grid dark portfolio: no gradient text, no colour washes across sections, no decorative accents.",
+    "keyCharacteristics": [
+      "Near-black ground (night), off-white text (snow), grey secondary (fog).",
+      "1px hairline borders do the structural work; tonal steps are tiny (night, panel, raised).",
+      "Platform colour is semantic: iOS blue, Android green, Web amber mark a platform and nothing else.",
+      "Geist for all reading text, Geist Mono for code and data only.",
+      "One signature interaction (the code morph) and one secondary one (the cursor spotlight on cards)."
+    ],
+    "rules": [
+      {
+        "name": "The Platform Colour Rule",
+        "body": "iOS blue, Android green and Web amber encode the platform they name: a dot beside \"iOS\", a tab underline, a preview button. They are never decoration, never a section accent, never a status colour. The only non-platform uses of iOS blue are the single code-panel glow and the text caret and selection tint.",
+        "section": "colors"
+      },
+      {
+        "name": "The Greyscale Night Rule",
+        "body": "Everything that is not a platform marker or an error is greyscale. A new surface adds no hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is Data Rule",
+        "body": "Geist Mono is for code, dates and stack data only: periods, publish dates, reading time, file names, tech-stack lists, and code itself. Headings, labels, buttons and prose are always Geist.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "Headings stand alone. No eyebrow, kicker or small uppercase label sits above a heading; the build uses no uppercase or wide-tracked labels anywhere.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Glow Rule",
+        "body": "There is exactly one coloured glow on the site: soft iOS blue behind the code panel. No other surface glows, and no other element gets a drop shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Borders are 1px hairline at rest and step up to hairline-strong on hover. No thicker borders, no double rules.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** use iOS blue, Android green and Web amber only to name their platform: a dot, a tab underline, a preview button.",
+      "**Do** separate everything with 1px hairlines; lift the border to hairline-strong on hover.",
+      "**Do** put dates, periods, stack lists, reading time and code in Geist Mono, and everything else in Geist.",
+      "**Do** keep one white primary button per cluster, with a panel-filled secondary beside it.",
+      "**Do** give every new card the spotlight treatment and the panel radius.",
+      "**Do** gate every animation on reduced motion; the code morph must keep working with manual tabs.",
+      "**Do** filter drafts out of production: a draft entry renders only under `npm run dev`, marked with the draft badge."
+    ],
+    "donts": [
+      "**Don't** add a second glow, or a drop shadow anywhere but the code panel.",
+      "**Don't** use a platform colour as an accent, a section tint, a link colour or a success state.",
+      "**Don't** set gradient text or wash a section in colour.",
+      "**Don't** put a kicker, eyebrow or small uppercase label above a heading.",
+      "**Don't** use Geist Mono for headings, labels, buttons or prose.",
+      "**Don't** publish a draft: no draft entry may appear in a production build."
+    ]
+  }
+}
