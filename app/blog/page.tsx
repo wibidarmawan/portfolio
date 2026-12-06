@@ -18,7 +18,7 @@ export default async function BlogPage() {
 
   return (
     <>
-      <PageHead title="Blog" lede="Notes on building and shipping apps, mostly iOS." />
+      <PageHead title="Blog" lede="Notes on building and shipping software." />
       <main id="main" className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
         {all.length === 0 ? (
           <p className="rounded-xl border border-dashed border-line p-10 text-center text-fog">

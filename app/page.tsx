@@ -1,6 +1,5 @@
 import { ArrowRight, Mail, Phone } from "lucide-react";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { EnterSection, MaskWords } from "@/components/night/hero-enter";
 import { HeroTerminal } from "@/components/night/hero-terminal";
 import { Moment } from "@/components/night/moment";
@@ -8,7 +7,6 @@ import { ExperienceTimeline } from "@/components/night/timeline";
 import { GitHubIcon, LinkedInIcon } from "@/components/night/brand-icons";
 import { ShowcaseRow } from "@/components/night/shipped-showcase";
 import { Toolkit } from "@/components/night/toolkit";
-import { Reveal } from "@/components/night/reveal";
 import { person, releases } from "@/lib/resume";
 import { absoluteUrl, jsonLd } from "@/lib/site";
 
@@ -39,7 +37,18 @@ const personData = {
   url: absoluteUrl("/"),
   address: { "@type": "PostalAddress", addressLocality: "Jakarta", addressCountry: "ID" },
   sameAs: [person.github.url, person.linkedin.url],
-  knowsAbout: ["iOS development", "Swift", "SwiftUI", "The Composable Architecture", "Android", "Vue.js"],
+  knowsAbout: [
+    "Software development",
+    "Mobile app development",
+    "Web development",
+    "iOS",
+    "Swift",
+    "SwiftUI",
+    "Android",
+    "Kotlin",
+    "Vue.js",
+    "TypeScript",
+  ],
   alumniOf: { "@type": "CollegeOrUniversity", name: "Sam Ratulangi University" },
 };
 
@@ -62,7 +71,7 @@ export default function About() {
 
 function Hero() {
   return (
-    // On the page's own ground, with a soft orange glow behind the terminal. The glow is
+    // On the page's own ground, with a soft sunset glow behind the terminal (orange at its heart, violet around it). The glow is
     // centred on the terminal and masked to nothing before the hero's foot, and the hero
     // clips only sideways, so the terminal's halo can spill past its foot instead of being
     // cut on a line. It slides up under the floating nav pill.
@@ -72,7 +81,7 @@ function Hero() {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(55%_32%_at_50%_72%,color-mix(in_oklab,var(--brand)_24%,transparent),transparent_75%),radial-gradient(85%_45%_at_50%_75%,color-mix(in_oklab,var(--brand)_10%,transparent),transparent_70%)] [mask-image:linear-gradient(to_bottom,#000_70%,transparent_98%)]"
+        className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(55%_32%_at_50%_72%,color-mix(in_oklab,var(--sunset-orange)_20%,transparent),transparent_75%),radial-gradient(85%_45%_at_50%_75%,color-mix(in_oklab,var(--sunset-violet)_14%,transparent),transparent_70%)] [mask-image:linear-gradient(to_bottom,#000_70%,transparent_98%)]"
       />
       <div className="mx-auto flex max-w-6xl flex-col items-center px-5 pb-24 pt-14 text-center md:px-8 md:pb-32 md:pt-20">
         <h1
@@ -85,9 +94,9 @@ function Hero() {
           {person.role} · {person.location.split(",")[0]}, {person.timezone}
         </p>
         <p className="m-follow mt-4 max-w-[38rem] text-[1.0625rem] leading-relaxed text-prose [--f:1]">
-          I build and ship iOS apps end to end — from architecture and SwiftUI interfaces to App
-          Store Connect — and I&apos;ve shipped on Android and the web myself. Explore my work
-          through the terminal or scroll below.
+          I build and ship software end to end — native iOS and Android apps, web frontends, and
+          whatever stack your project runs on. Explore my work through the terminal or scroll
+          below.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
@@ -170,15 +179,16 @@ function Shipped() {
             <ArrowRight aria-hidden className="m-arrow size-4" />
           </Link>
         </div>
-        {/* Each app is a feature row (words beside its screen), sides alternating; the rows
-            rise into place one after another the first time the list is on screen. */}
-        <Reveal as="ul" className="m-rise grid gap-5">
+        {/* Each app is a feature row (words beside its screen), sides alternating. The rows
+            stand; as each comes on screen its words rise in and its screen rises out of the
+            panel (see shipped-showcase.tsx). */}
+        <ul className="grid gap-5">
           {shipped.map((s, i) => (
-            <li key={s.name} style={{ "--i": i } as CSSProperties}>
+            <li key={s.name}>
               <ShowcaseRow s={s} flip={i % 2 === 1} />
             </li>
           ))}
-        </Reveal>
+        </ul>
       </div>
     </section>
   );
@@ -193,7 +203,7 @@ function ToolkitSection() {
         <SectionHead
           id="toolkit-title"
           title="Toolkit"
-          lede="iOS is where I go deepest; Android and the web are where I've shipped too."
+          lede="The stacks I've shipped with so far. A new one is just the next thing to learn."
         />
         <Toolkit />
       </div>
@@ -206,19 +216,23 @@ function ToolkitSection() {
 function ContactBand() {
   return (
     <section aria-labelledby="contact-title" className="px-3 py-16 sm:px-5 md:py-24">
-      {/* A dark card in both themes, warmed by a glow from its top right corner. */}
+      {/* A dark card in both themes, warmed by a sunset glow from its top right corner. */}
       <div className="ts-dark relative isolate mx-auto max-w-6xl overflow-hidden rounded-[1.75rem] border border-line bg-night px-6 py-16 sm:px-10 md:px-14 md:py-24">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(60%_70%_at_95%_0%,color-mix(in_oklab,var(--brand)_30%,transparent),transparent_70%),radial-gradient(40%_50%_at_100%_0%,color-mix(in_oklab,var(--brand)_25%,transparent),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(60%_70%_at_95%_0%,color-mix(in_oklab,var(--sunset-violet)_34%,transparent),transparent_70%),radial-gradient(40%_50%_at_100%_0%,color-mix(in_oklab,var(--sunset-orange)_26%,transparent),transparent_70%)]"
         />
+        {/* The words start to turn once the heading's top is 90% down the screen (from: 0.9)
+            and are all lit by the time its bottom is 70% down (to: 0.7), well before the
+            middle, instead of the kit's 0.85 to 0.45. */}
         <Moment
           as="h2"
           id="contact-title"
           moment="word-highlight"
+          opts='{"from":0.9,"to":0.7}'
           className="max-w-[18ch] text-[clamp(2rem,4.4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.04em] [text-wrap:balance]"
         >
-          Let&apos;s build your next <strong>iOS</strong> release.
+          Let&apos;s build your next <strong>project</strong>, on any stack.
         </Moment>
         <p className="mt-5 max-w-[36rem] text-lg text-fog">{person.availability}</p>
         <div className="mt-9 flex flex-wrap gap-3">

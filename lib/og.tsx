@@ -11,7 +11,7 @@ const INK = "#f6eee6";
 const MUTED = "#b5a191";
 const DIM = "#4a3627";
 const IOS = "#0a84ff";
-const BRAND = "#ff6a2b";
+const BRAND = "#9d4edd";
 const PLATFORMS = [
   { label: "iOS", color: IOS },
   { label: "Android", color: "#3ddc84" },
@@ -40,7 +40,7 @@ export function renderOgImage({
           padding: "72px 80px",
           background: "#120a06",
           backgroundImage:
-            "radial-gradient(circle at 85% 0%, rgba(255,106,43,0.28), transparent 55%)",
+            "radial-gradient(circle at 92% 0%, rgba(255,109,0,0.26), transparent 38%), radial-gradient(circle at 80% 0%, rgba(123,44,191,0.36), transparent 60%)",
           color: INK,
         }}
       >

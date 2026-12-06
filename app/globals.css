@@ -25,6 +25,10 @@
   --color-snow-pure: var(--text-ink-pure);
 
   --color-brand: var(--brand);
+  --color-sunset-amber: var(--sunset-amber);
+  --color-sunset-orange: var(--sunset-orange);
+  --color-sunset-violet: var(--sunset-violet);
+  --color-sunset-indigo: var(--sunset-indigo);
   --color-ios: var(--plat-ios);
   --color-android: var(--plat-android);
   --color-web: var(--plat-web);
@@ -55,7 +59,8 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* Warm palette after tasteskill.dev: cream and dark brown grounds, an orange accent.
+/* Warm palette after tasteskill.dev: cream and dark brown grounds, a violet accent and
+   sunset glows that run from amber through orange into violet.
    .ts-dark keeps a region dark in both themes (the hero, the contact band, the footer,
    the nav pill): it re-declares the dark tokens, so every utility inside reads them. */
 :root,
@@ -74,8 +79,14 @@
   --text-ink: #f6eee6;
   --text-ink-pure: #ffffff;
 
-  /* Site accent: links, timeline rail, selection, highlights. Platform colors stay separate. */
-  --brand: #ff6a2b;
+  /* Site accent: links, timeline rail, selection, highlights. Platform colors stay separate.
+     Lavender on the dark ground (4.3:1); the light theme deepens it to royal violet. */
+  --brand: #9d4edd;
+  /* Vibrant Sunset, for glows and gradients only: the oranges are too light for text on cream. */
+  --sunset-amber: #ff9e00;
+  --sunset-orange: #ff6d00;
+  --sunset-violet: #7b2cbf;
+  --sunset-indigo: #5a189a;
   --plat-ios: #0a84ff;
   --plat-android: #3ddc84;
   --plat-web: #f5a524;
@@ -135,8 +146,8 @@
   --text-ink: #1a0e08;
   --text-ink-pure: #000000;
 
-  /* Deeper orange so accent text keeps 4.5:1 on cream. */
-  --brand: #c2410c;
+  /* Royal violet holds 6.5:1 on cream. */
+  --brand: #7b2cbf;
   --plat-ios: #0066cc;
   --plat-android: #15803d;
   --plat-web: #b45309;
@@ -404,41 +415,80 @@
 }
 
 /* 4. Reveal on enter (components/night/reveal.tsx): plays once, the first time the
-   element is on screen. Things are hidden only while it is "armed" (after the script
-   has run), so without script or with reduced motion everything stands. */
+   element is on screen, after tasteskill.dev's feature cards. The card itself stands;
+   its words rise into place line by line, then the picture plays a short story of its
+   own. Things are hidden only while "armed" (after the script has run), so without
+   script or with reduced motion everything stands.
+   --k numbers the lines of a block, --c the chips in it. */
+:root {
+  --m-rise: 28px;
+  --m-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
 @media (prefers-reduced-motion: no-preference) {
-  /* .m-rise: each child fades up 16px, 70ms after the one before (Shipped cards). */
-  .m-rise[data-reveal="armed"] > * {
+  /* Lines: each .m-up rises 28px and fades in, 70ms after the one before. */
+  [data-reveal="armed"] .m-up {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, var(--m-rise), 0);
   }
-  .m-rise[data-reveal="in"] > * {
-    animation: m-rise 560ms var(--m-ease-enter) calc(var(--i, 0) * 70ms) both;
+  [data-reveal="in"] .m-up {
+    animation: m-up 900ms var(--m-ease-expo) calc(var(--k, 0) * 70ms) both;
   }
 
-  /* .m-bars: each platform's bar draws out, its skills fade in under it, then the
-     rows below slide in (Toolkit). --i numbers the platforms, --j the rows. */
-  .m-bars[data-reveal="armed"] .m-bar {
+  /* Chips: once the words are in, the chips tick in one by one, like a list being
+     checked off (Shipped stacks, Toolkit skills). */
+  [data-reveal="armed"] .m-chip {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.94);
+  }
+  [data-reveal="in"] .m-chip {
+    animation: m-chip 420ms var(--m-ease-expo) calc(var(--m-chips-at, 420ms) + var(--c, 0) * 45ms)
+      both;
+  }
+
+  /* Toolkit: each platform's colour bar draws out from the left as its card comes in. */
+  [data-reveal="armed"] .m-bar {
     transform: scaleX(0);
   }
-  .m-bars[data-reveal="armed"] :is(.m-skills, .m-row > *) {
+  [data-reveal="in"] .m-bar {
+    transform-origin: 0 50%;
+    animation: m-bar 700ms var(--m-ease-expo) 220ms both;
+  }
+
+  /* Shipped panel: the circle and the corner marks settle, then the app's screen rises
+     out of the panel's bottom edge, which cuts it. */
+  .showcase-panel[data-reveal="armed"] :is(.showcase-circle, .showcase-mark, .showcase-guides) {
     opacity: 0;
   }
-  .m-bars[data-reveal="in"] .m-bar {
-    transform-origin: 0 50%;
-    animation: m-bar 600ms var(--m-ease-enter) calc(var(--i, 0) * 120ms) both;
+  .showcase-panel[data-reveal="armed"] .showcase-stage {
+    transform: translate3d(0, 62%, 0);
   }
-  .m-bars[data-reveal="in"] .m-skills {
-    animation: m-fade 500ms ease-out calc(200ms + var(--i, 0) * 120ms) both;
+  .showcase-panel[data-reveal="in"] .showcase-guides {
+    animation: m-fade 700ms ease-out both;
   }
-  .m-bars[data-reveal="in"] .m-row > * {
-    animation: m-slide-in 450ms var(--m-ease-enter) calc(550ms + var(--j, 0) * 90ms) both;
+  .showcase-panel[data-reveal="in"] .showcase-circle {
+    animation: m-circle 1200ms var(--m-ease-expo) 80ms both;
+  }
+  .showcase-panel[data-reveal="in"] .showcase-mark {
+    animation: m-mark 600ms var(--m-ease-expo) calc(200ms + var(--k, 0) * 70ms) both;
+  }
+  .showcase-panel[data-reveal="in"] .showcase-stage {
+    animation: m-stage 1300ms var(--m-ease-expo) 180ms both;
   }
 }
-@keyframes m-rise {
+@keyframes m-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, var(--m-rise), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes m-chip {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.94);
   }
   to {
     opacity: 1;
@@ -453,13 +503,33 @@
     transform: scaleX(1);
   }
 }
-@keyframes m-slide-in {
+@keyframes m-circle {
   from {
     opacity: 0;
-    transform: translate3d(-8px, 0, 0);
+    scale: 0.82;
   }
   to {
     opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes m-mark {
+  from {
+    opacity: 0;
+    scale: 0.2;
+    rotate: -90deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes m-stage {
+  from {
+    transform: translate3d(0, 62%, 0);
+  }
+  to {
     transform: none;
   }
 }
@@ -552,6 +622,94 @@
 @media (min-width: 768px) {
   .showcase-panel {
     min-height: 30rem;
+  }
+}
+
+/* Hero terminal aurora (components/night/hero-terminal.tsx): three soft sunset blobs
+   behind the terminal, each drifting on its own slow loop (17s, 21s and 25s, back and
+   forth), so the glow never repeats the same way twice. Only transforms move, so the
+   browser slides the blurred blobs without repainting them. They stand still under reduced
+   motion and pause while the terminal is off screen. */
+.term-aurora {
+  position: absolute;
+  inset: -2.5rem;
+  z-index: -1;
+  pointer-events: none;
+  opacity: calc(var(--term-halo-opacity) * 1.7);
+  transition: opacity 300ms ease;
+}
+.group:hover .term-aurora {
+  opacity: calc(var(--term-halo-opacity) * 2.2);
+}
+.term-aurora__blob {
+  position: absolute;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--blob), transparent);
+  filter: blur(24px);
+  will-change: transform;
+}
+.term-aurora__blob--amber {
+  --blob: var(--sunset-amber);
+  left: -6%;
+  bottom: -22%;
+}
+.term-aurora__blob--orange {
+  --blob: var(--sunset-orange);
+  left: 22%;
+  bottom: -30%;
+}
+.term-aurora__blob--violet {
+  --blob: var(--sunset-violet);
+  right: -6%;
+  top: -24%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .term-aurora__blob--amber {
+    animation: aurora-a 17s ease-in-out infinite alternate;
+  }
+  .term-aurora__blob--orange {
+    animation: aurora-b 21s ease-in-out -6s infinite alternate;
+  }
+  .term-aurora__blob--violet {
+    animation: aurora-c 25s ease-in-out -11s infinite alternate;
+  }
+  .term-aurora[data-paused] .term-aurora__blob {
+    animation-play-state: paused;
+  }
+}
+@keyframes aurora-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28%, -14%, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(52%, 4%, 0) scale(0.92);
+  }
+}
+@keyframes aurora-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(38%, -10%, 0) scale(0.9);
+  }
+  100% {
+    transform: translate3d(-20%, -18%, 0) scale(1.12);
+  }
+}
+@keyframes aurora-c {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-34%, 16%, 0) scale(1.18);
+  }
+  100% {
+    transform: translate3d(-12%, 34%, 0) scale(0.94);
   }
 }
 
@@ -772,5 +930,83 @@ a.m-link:is(:hover, :focus-visible),
   }
   ::view-transition-group(.morph) {
     animation-duration: 0s;
+  }
+}
+
+/* ── Liquid glass (the floating nav) ───────────────────────────────────
+   A smoked glass pill (dark in both themes): a thin tint, a frosted and saturated backdrop, a bright rim that
+   catches light on the top-left and bottom-right, and a soft sheen across the top half.
+   In Chromium the nav also gets data-refract, which adds an SVG lens (#lg-refract, drawn
+   in nav.tsx) so the page behind bends at the pill's edges. */
+.liquid-glass {
+  --lg-tint: 52%;
+  position: relative;
+  isolation: isolate;
+  background: color-mix(in oklab, var(--surface) var(--lg-tint), transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -1px 0 rgb(255 255 255 / 0.04),
+    inset 0 0 18px -6px rgb(255 255 255 / 0.12),
+    0 1px 2px rgb(0 0 0 / 0.18),
+    0 18px 40px -16px rgb(0 0 0 / 0.5);
+}
+/* Over the cream page the glass turns a mid grey, so it takes a deeper tint and the
+   inactive links step up from muted to the prose tone (about 4.7:1 against the glass). */
+[data-theme="light"] .liquid-glass {
+  --lg-tint: 72%;
+  --text-muted: var(--text-prose);
+}
+.liquid-glass[data-refract] {
+  backdrop-filter: url(#lg-refract) blur(6px) saturate(170%) brightness(1.04);
+}
+/* The rim: a 1px gradient ring, brightest at the top-left corner. */
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.5),
+    rgb(255 255 255 / 0.1) 22%,
+    rgb(255 255 255 / 0.04) 55%,
+    rgb(255 255 255 / 0.22)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+/* The sheen: light pooled along the top edge, under the content. */
+.liquid-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 90% at 18% -30%, rgb(255 255 255 / 0.14), transparent 60%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.07), transparent 48%);
+  pointer-events: none;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass {
+    --lg-tint: 92%;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  .liquid-glass[data-refract] {
+    --lg-tint: 100%;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }

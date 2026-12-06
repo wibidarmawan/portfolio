@@ -6,7 +6,7 @@ export const PLATFORMS: Platform[] = ["iOS", "Android", "Web"];
 export const person = {
   name: "Christianto Wibisono Darmawan",
   shortName: "Christianto W. Darmawan",
-  role: "iOS Engineer",
+  role: "Software Engineer",
   location: "Jakarta, Indonesia",
   timezone: "GMT+7",
   email: "wibid26@gmail.com",
@@ -15,7 +15,7 @@ export const person = {
   github: { handle: "wibidarmawan", url: "https://github.com/wibidarmawan" },
   linkedin: { handle: "wibidarmawan", url: "https://www.linkedin.com/in/wibidarmawan/" },
   availability:
-    "Open to senior iOS roles and freelance iOS work, remote or Jakarta-hybrid.",
+    "Open to full-time roles and freelance projects, on any platform or stack. Remote or Jakarta-hybrid.",
 };
 
 export type Release = {

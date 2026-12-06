@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState, type RefObject } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "cn";
@@ -17,15 +18,75 @@ function isCurrent(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-// A floating dark pill at the top of every page (dark in both themes). On phones the links
-// sit in a second row inside it.
+// The lens behind the glass: a displacement map that is neutral grey in the middle and
+// ramps at the edges, so the backdrop bends only along the rim. Drawn at the nav's own pixel
+// size, so the bent band keeps the same width on a phone and on a desktop.
+function lensMap(w: number, h: number) {
+  const ex = Math.min(30, w * 0.08) / w;
+  const ey = 0.34;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="x"><stop offset="0" stop-color="#000"/><stop offset="${ex}" stop-color="#800000"/><stop offset="${1 - ex}" stop-color="#800000"/><stop offset="1" stop-color="#f00"/></linearGradient><linearGradient id="y" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="${ey}" stop-color="#008000"/><stop offset="${1 - ey}" stop-color="#008000"/><stop offset="1" stop-color="#0f0"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#x)"/><rect width="${w}" height="${h}" fill="url(#y)" style="mix-blend-mode:screen"/></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+// Only Chromium draws an SVG filter as a backdrop-filter; elsewhere the glass stays frosted.
+function useLens(ref: RefObject<HTMLElement | null>) {
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("userAgentData" in navigator)) return;
+    const ro = new ResizeObserver(([entry]) => {
+      const box = entry.borderBoxSize[0];
+      setSize({ w: Math.round(box.inlineSize), h: Math.round(box.blockSize) });
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+  return size;
+}
+
+// A floating liquid glass pill at the top of every page (dark in both themes). On phones the
+// links sit in a second row inside it.
 export function NightNav() {
   const pathname = usePathname();
+  const navRef = useRef<HTMLElement>(null);
+  const lens = useLens(navRef);
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
+      {lens && (
+        <svg aria-hidden width="0" height="0" className="absolute">
+          <filter
+            id="lg-refract"
+            x="0"
+            y="0"
+            width={lens.w}
+            height={lens.h}
+            filterUnits="userSpaceOnUse"
+            colorInterpolationFilters="sRGB"
+          >
+            <feImage
+              href={lensMap(lens.w, lens.h)}
+              x="0"
+              y="0"
+              width={lens.w}
+              height={lens.h}
+              preserveAspectRatio="none"
+              result="map"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="map"
+              scale="36"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </svg>
+      )}
       <nav
+        ref={navRef}
         aria-label="Primary"
-        className="ts-dark mx-auto max-w-6xl rounded-2xl border border-line/80 bg-[color-mix(in_oklab,var(--surface)_86%,transparent)] px-4 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.45)] backdrop-blur-md sm:px-5"
+        data-refract={lens ? "" : undefined}
+        className="liquid-glass ts-dark mx-auto max-w-6xl rounded-2xl px-4 sm:px-5"
       >
         <div className="flex h-16 items-center justify-between gap-4 sm:gap-6">
           <Link

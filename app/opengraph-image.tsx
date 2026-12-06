@@ -9,6 +9,6 @@ export default function Image() {
   return renderOgImage({
     eyebrow: `${person.role} · ${person.location}`,
     title: person.name,
-    subtitle: "I build and ship iOS apps end to end, and I've shipped on Android and the web too.",
+    subtitle: "I build and ship software end to end, on iOS, Android, the web and whatever stack comes next.",
   });
 }

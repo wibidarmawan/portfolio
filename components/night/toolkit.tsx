@@ -11,8 +11,12 @@ import {
 
 // Home page Toolkit as a bento grid of cards: iOS large (its skills grouped), Android and
 // Web beside it, then SDKs, tooling and education. Each platform card says when I first
-// shipped on it and how many apps I shipped there. On first view each platform's colour bar
-// draws out and its skills fade in, then the cards below fill in (.m-bars in globals.css).
+// shipped on it and how many apps I shipped there.
+//
+// Motion, after tasteskill.dev's feature cards: the cards stand. The first time each card is
+// on screen its words rise in line by line (.m-up, --k), its colour bar draws out (.m-bar),
+// and its skills tick in one by one (.m-chip, --c), like a list being checked off. Each card
+// reveals on its own, so on a phone each plays as it scrolls in.
 
 const DOT: Record<Platform, string> = { iOS: "bg-ios", Android: "bg-android", Web: "bg-web" };
 
@@ -24,58 +28,69 @@ const shippedOn = (platform: Platform) =>
 
 const CARD = "rounded-[1.5rem] border border-line bg-panel";
 
+// The order of a line in its card's entrance (70ms apart).
+const k = (n: number) => ({ "--k": n }) as CSSProperties;
+
+// The iOS groups, each with the number of its first chip, so the chips tick in across the
+// whole card in reading order rather than restarting in every group.
+const iosGroups = iosToolkit.map((group, g) => ({
+  ...group,
+  start: iosToolkit.slice(0, g).reduce((n, prev) => n + prev.items.length, 0),
+}));
+
 export function Toolkit() {
   const [school, degree, years] = valueOf("Education");
   return (
-    <Reveal className="m-bars grid gap-4 md:grid-cols-3">
-      <PlatformCard platform="iOS" index={0} main className="md:col-span-2 md:row-span-2">
-        <div className="m-skills grid gap-x-8 gap-y-6 sm:grid-cols-2">
-          {iosToolkit.map((group) => (
+    <div className="grid gap-4 md:grid-cols-3">
+      <PlatformCard platform="iOS" main className="md:col-span-2 md:row-span-2">
+        <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          {iosGroups.map((group, g) => (
             <div key={group.label}>
-              <p className="text-sm text-fog">{group.label}</p>
-              <Chips items={group.items} className="mt-2.5" />
+              <p className="m-up text-sm text-fog" style={k(2 + g)}>
+                {group.label}
+              </p>
+              <Chips items={group.items} start={group.start} className="mt-2.5" />
             </div>
           ))}
         </div>
       </PlatformCard>
-      <PlatformCard platform="Android" index={1}>
-        <Chips items={valueOf("Android")} className="m-skills" />
+      <PlatformCard platform="Android">
+        <Chips items={valueOf("Android")} />
       </PlatformCard>
-      <PlatformCard platform="Web" index={2}>
-        <Chips items={valueOf("Web")} className="m-skills" />
+      <PlatformCard platform="Web">
+        <Chips items={valueOf("Web")} />
       </PlatformCard>
 
-      <div className={cn(CARD, "m-row p-6 md:col-span-2")} style={{ "--j": 0 } as CSSProperties}>
-        <p className="text-sm font-medium text-snow">SDKs</p>
+      <Reveal className={cn(CARD, "p-6 md:col-span-2")}>
+        <p className="m-up text-sm font-medium text-snow">SDKs</p>
         <Chips items={valueOf("SDKs")} className="mt-4" />
-      </div>
-      <div className={cn(CARD, "m-row p-6")} style={{ "--j": 1 } as CSSProperties}>
-        <p className="text-sm font-medium text-snow">Tooling</p>
+      </Reveal>
+      <Reveal className={cn(CARD, "p-6")}>
+        <p className="m-up text-sm font-medium text-snow">Tooling</p>
         <Chips items={valueOf("Tooling")} className="mt-4" />
-      </div>
-      <div
-        className={cn(CARD, "m-row flex flex-wrap items-baseline gap-x-6 gap-y-1 p-6 md:col-span-3")}
-        style={{ "--j": 2 } as CSSProperties}
+      </Reveal>
+      <Reveal
+        className={cn(CARD, "flex flex-wrap items-baseline gap-x-6 gap-y-1 p-6 md:col-span-3")}
       >
-        <p className="text-sm font-medium text-snow">Education</p>
-        <p className="text-prose">
+        <p className="m-up text-sm font-medium text-snow">Education</p>
+        <p className="m-up text-prose" style={k(1)}>
           {degree}, {school}
         </p>
-        <p className="font-mono text-xs text-fog md:ml-auto">{years}</p>
-      </div>
-    </Reveal>
+        <p className="m-up font-mono text-xs text-fog md:ml-auto" style={k(2)}>
+          {years}
+        </p>
+      </Reveal>
+    </div>
   );
 }
 
 function PlatformCard({
   platform,
-  index,
   main = false,
   className,
   children,
 }: {
   platform: Platform;
-  index: number;
   main?: boolean;
   className?: string;
   children: ReactNode;
@@ -83,11 +98,8 @@ function PlatformCard({
   const apps = shippedOn(platform);
   const count = apps.length;
   return (
-    <div
-      className={cn(CARD, "flex flex-col p-6 md:p-7", className)}
-      style={{ "--i": index } as CSSProperties}
-    >
-      <div className="flex items-center justify-between gap-3">
+    <Reveal className={cn(CARD, "flex flex-col p-6 md:p-7", className)}>
+      <div className="m-up flex items-center justify-between gap-3">
         <p className="flex items-center gap-2.5 font-medium text-snow">
           <span aria-hidden className={cn("size-2 rounded-full", DOT[platform])} />
           {platform}
@@ -99,27 +111,32 @@ function PlatformCard({
         </p>
         <span aria-hidden className={cn("m-bar h-0.5 w-10 rounded-full", DOT[platform])} />
       </div>
-      <p className={cn("mt-1.5 text-sm text-fog", main && "md:mb-2")}>
+      <p className={cn("m-up mt-1.5 text-sm text-fog", main && "md:mb-2")} style={k(1)}>
         Since {firstShipped[platform]} · {count} {count === 1 ? "app" : "apps"} shipped
       </p>
       <div className="mt-6 flex-1">{children}</div>
       {main && (
-        <p className="m-skills mt-8 border-t border-line pt-5 text-sm leading-relaxed text-fog">
+        <p
+          className="m-up mt-8 border-t border-line pt-5 text-sm leading-relaxed text-fog"
+          style={k(2 + iosGroups.length)}
+        >
           <span className="text-snow">Shipped on {platform}:</span>{" "}
           {apps.map((a) => a.name).join(" · ")}
         </p>
       )}
-    </div>
+    </Reveal>
   );
 }
 
-function Chips({ items, className }: { items: string[]; className?: string }) {
+// The skills tick in from 300ms, 45ms apart; start continues the count from an earlier list.
+function Chips({ items, start = 0, className }: { items: string[]; start?: number; className?: string }) {
   return (
-    <ul className={cn("flex flex-wrap gap-1.5", className)}>
-      {items.map((item) => (
+    <ul className={cn("flex flex-wrap gap-1.5", className)} style={{ "--m-chips-at": "300ms" } as CSSProperties}>
+      {items.map((item, c) => (
         <li
           key={item}
-          className="rounded-lg border border-line bg-night px-2.5 py-1 font-mono text-xs text-prose"
+          style={{ "--c": start + c } as CSSProperties}
+          className="m-chip rounded-lg border border-line bg-night px-2.5 py-1 font-mono text-xs text-prose"
         >
           {item}
         </li>

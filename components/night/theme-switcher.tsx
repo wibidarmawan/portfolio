@@ -29,7 +29,7 @@ function readStoredPreference(): ThemePreference {
   } catch {
     /* localStorage unavailable */
   }
-  return "light";
+  return "dark";
 }
 
 function applyTheme(pref: ThemePreference) {
@@ -56,7 +56,7 @@ export function ThemeSwitcher() {
   const pref = useSyncExternalStore<ThemePreference>(
     subscribeTheme,
     readStoredPreference,
-    () => "light",
+    () => "dark",
   );
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);

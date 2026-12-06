@@ -8,26 +8,26 @@ web
 
 ## Users
 
-People hiring a senior iOS engineer, either as an employee or as a freelancer/contractor: recruiters, engineering managers and founders. They arrive from a CV, LinkedIn or a referral link, usually skim on a laptop or phone between other candidates, and need to decide quickly whether to reach out.
+People hiring a software engineer, either as an employee or as a freelancer/contractor, for any kind of project and stack (mobile, web or otherwise): recruiters, engineering managers, founders and clients. They arrive from a CV, LinkedIn or a referral link, usually skim on a laptop or phone between other candidates, and need to decide quickly whether to reach out.
 
-Their job on the site: confirm the level (senior iOS), see real shipped work, judge range beyond iOS, and find a way to get in touch.
+Their job on the site: confirm the level, see real shipped work across platforms, judge whether he can take on their stack, and find a way to get in touch.
 
 ## Product Purpose
 
-The personal portfolio of Christianto Wibisono Darmawan, an iOS engineer based in Jakarta (GMT+7). It exists to turn a visit into a conversation about a senior iOS role or a freelance iOS engagement.
+The personal portfolio of Christianto Wibisono Darmawan, a software engineer based in Jakarta (GMT+7). It exists to turn a visit into a conversation about a role or a freelance project, on any platform or stack (repositioned from iOS-only by the owner 2026-12-07).
 
 Success: a qualified visitor contacts him by email or phone.
 
 ## Positioning
 
-iOS-first, cross-platform. Deep, current iOS work (Swift, SwiftUI, App Store Connect through release), backed by real shipped work on Android (Kotlin) and the web (Vue 3 + TypeScript). The claim is that he works fluently with Android and web counterparts because he has shipped on those platforms himself, not just alongside them.
+Generalist software engineer, open to any project and stack. The evidence is real shipped work on iOS (Swift, SwiftUI, App Store Connect through release, his deepest experience), Android (Kotlin) and the web (Vue 3 + TypeScript). The claim is that he has already crossed platforms and stacks several times and ships on each, so a new stack is the next thing to learn, not a reason to pass. Never list a stack he has not shipped with.
 
 ## Operating Context
 
 - Previous portfolio (Vue 3 + Vite) lives at `~/Documents/Project/portfolio`; its content is the source for this site. Its look is not binding.
 - Content is maintained by the owner himself; project write-ups are MDX files in `content/projects/`, blog posts are MDX files in `content/blog/`.
 - Site structure (decided 2026-11-24): About is the home page (`/`); then Projects, Blog and Contact. The Contact page has a contact form (sent through a form service the owner signs up for) with his email and phone beside it.
-- Availability stated on the previous site: open to senior iOS roles, remote or Jakarta-hybrid.
+- Availability (updated 2026-12-07): open to full-time roles and freelance projects, on any platform or stack. Remote or Jakarta-hybrid.
 
 ## Capabilities and Constraints
 
@@ -38,7 +38,7 @@ iOS-first, cross-platform. Deep, current iOS work (Swift, SwiftUI, App Store Con
 ## Brand Commitments
 
 - Full name: Christianto Wibisono Darmawan. Short form: Christianto W. Darmawan.
-- Role title: iOS Engineer.
+- Role title: Software Engineer (was iOS Engineer until 2026-12-07).
 
 ## Evidence on Hand
 
@@ -77,7 +77,7 @@ Not on hand. Future work must not invent or display these:
 
 ## Product Principles
 
-1. **iOS leads, range supports.** Every surface makes senior iOS depth obvious first; Android and web work appears as evidence of range, never as a competing identity.
+1. **Range leads, depth backs it.** Every surface presents him as a software engineer open to any project and stack; the shipped iOS, Android and web work is the evidence. iOS depth shows in the work itself, not as the headline identity.
 2. **Only real, shipped work.** Show what actually shipped and what he actually did. When evidence is missing, leave the space out rather than fill it with mocks or numbers.
 3. **Seconds to decide, one step to reach.** A hiring visitor should grasp role, level and availability on first view and reach contact details in one action from anywhere.
 4. **Plain, specific, first person.** Concrete statements about what he owned and shipped, not adjectives about himself.
