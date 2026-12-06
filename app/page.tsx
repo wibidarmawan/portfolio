@@ -62,7 +62,7 @@ export default function About() {
 
 function Hero() {
   return (
-    // On the page's own ground, with a soft orange glow behind the terminal. The glow is
+    // On the page's own ground, with a soft sunset glow behind the terminal (orange at its heart, violet around it). The glow is
     // centred on the terminal and masked to nothing before the hero's foot, and the hero
     // clips only sideways, so the terminal's halo can spill past its foot instead of being
     // cut on a line. It slides up under the floating nav pill.
@@ -72,7 +72,7 @@ function Hero() {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(55%_32%_at_50%_72%,color-mix(in_oklab,var(--brand)_24%,transparent),transparent_75%),radial-gradient(85%_45%_at_50%_75%,color-mix(in_oklab,var(--brand)_10%,transparent),transparent_70%)] [mask-image:linear-gradient(to_bottom,#000_70%,transparent_98%)]"
+        className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(55%_32%_at_50%_72%,color-mix(in_oklab,var(--sunset-orange)_20%,transparent),transparent_75%),radial-gradient(85%_45%_at_50%_75%,color-mix(in_oklab,var(--sunset-violet)_14%,transparent),transparent_70%)] [mask-image:linear-gradient(to_bottom,#000_70%,transparent_98%)]"
       />
       <div className="mx-auto flex max-w-6xl flex-col items-center px-5 pb-24 pt-14 text-center md:px-8 md:pb-32 md:pt-20">
         <h1
@@ -206,11 +206,11 @@ function ToolkitSection() {
 function ContactBand() {
   return (
     <section aria-labelledby="contact-title" className="px-3 py-16 sm:px-5 md:py-24">
-      {/* A dark card in both themes, warmed by a glow from its top right corner. */}
+      {/* A dark card in both themes, warmed by a sunset glow from its top right corner. */}
       <div className="ts-dark relative isolate mx-auto max-w-6xl overflow-hidden rounded-[1.75rem] border border-line bg-night px-6 py-16 sm:px-10 md:px-14 md:py-24">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(60%_70%_at_95%_0%,color-mix(in_oklab,var(--brand)_30%,transparent),transparent_70%),radial-gradient(40%_50%_at_100%_0%,color-mix(in_oklab,var(--brand)_25%,transparent),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(60%_70%_at_95%_0%,color-mix(in_oklab,var(--sunset-violet)_34%,transparent),transparent_70%),radial-gradient(40%_50%_at_100%_0%,color-mix(in_oklab,var(--sunset-orange)_26%,transparent),transparent_70%)]"
         />
         <Moment
           as="h2"

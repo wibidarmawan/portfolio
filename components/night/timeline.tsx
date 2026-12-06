@@ -12,7 +12,7 @@ export function ExperienceTimeline({ releases }: { releases: Release[] }) {
     <Scrub start={0.7} end={0.62}>
       <ol className="relative border-y border-line">
         <div aria-hidden className="absolute bottom-0 left-[5px] top-0 w-[3px] rounded-full bg-brand/15">
-          <div className="m-rail-fill absolute inset-0 rounded-full bg-gradient-to-b from-brand via-brand to-brand/40 shadow-[0_0_10px_var(--color-brand)]" />
+          <div className="m-rail-fill absolute inset-0 rounded-full bg-gradient-to-b from-sunset-orange via-brand to-brand/40 shadow-[0_0_10px_var(--color-brand)]" />
         </div>
         {releases.map((r, i) => (
           <Role key={r.id} release={r} first={i === 0} />

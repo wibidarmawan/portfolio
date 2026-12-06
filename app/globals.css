@@ -25,6 +25,10 @@
   --color-snow-pure: var(--text-ink-pure);
 
   --color-brand: var(--brand);
+  --color-sunset-amber: var(--sunset-amber);
+  --color-sunset-orange: var(--sunset-orange);
+  --color-sunset-violet: var(--sunset-violet);
+  --color-sunset-indigo: var(--sunset-indigo);
   --color-ios: var(--plat-ios);
   --color-android: var(--plat-android);
   --color-web: var(--plat-web);
@@ -55,7 +59,8 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* Warm palette after tasteskill.dev: cream and dark brown grounds, an orange accent.
+/* Warm palette after tasteskill.dev: cream and dark brown grounds, a violet accent and
+   sunset glows that run from amber through orange into violet.
    .ts-dark keeps a region dark in both themes (the hero, the contact band, the footer,
    the nav pill): it re-declares the dark tokens, so every utility inside reads them. */
 :root,
@@ -74,8 +79,14 @@
   --text-ink: #f6eee6;
   --text-ink-pure: #ffffff;
 
-  /* Site accent: links, timeline rail, selection, highlights. Platform colors stay separate. */
-  --brand: #ff6a2b;
+  /* Site accent: links, timeline rail, selection, highlights. Platform colors stay separate.
+     Lavender on the dark ground (4.3:1); the light theme deepens it to royal violet. */
+  --brand: #9d4edd;
+  /* Vibrant Sunset, for glows and gradients only: the oranges are too light for text on cream. */
+  --sunset-amber: #ff9e00;
+  --sunset-orange: #ff6d00;
+  --sunset-violet: #7b2cbf;
+  --sunset-indigo: #5a189a;
   --plat-ios: #0a84ff;
   --plat-android: #3ddc84;
   --plat-web: #f5a524;
@@ -135,8 +146,8 @@
   --text-ink: #1a0e08;
   --text-ink-pure: #000000;
 
-  /* Deeper orange so accent text keeps 4.5:1 on cream. */
-  --brand: #c2410c;
+  /* Royal violet holds 6.5:1 on cream. */
+  --brand: #7b2cbf;
   --plat-ios: #0066cc;
   --plat-android: #15803d;
   --plat-web: #b45309;

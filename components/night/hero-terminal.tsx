@@ -529,10 +529,10 @@ export function HeroTerminal() {
 
   return (
     <div className="group relative">
-      {/* Soft multi-hue ambient aura behind the terminal only */}
+      {/* A sunset aura behind the terminal only: amber, orange, violet, indigo */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-tr from-orange-300 via-brand to-red-700 opacity-[var(--term-halo-opacity)] blur-3xl transition-opacity duration-300 group-hover:opacity-35 md:-inset-10"
+        className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] [background:linear-gradient(to_top_right,var(--sunset-amber),var(--sunset-orange)_32%,var(--sunset-violet)_68%,var(--sunset-indigo))] opacity-[var(--term-halo-opacity)] blur-3xl transition-opacity duration-300 group-hover:opacity-35 md:-inset-10"
       />
 
       <div className="overflow-hidden rounded-xl border border-line bg-[var(--term-bg)] shadow-[var(--term-shadow)] backdrop-blur-xl transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-snow">
