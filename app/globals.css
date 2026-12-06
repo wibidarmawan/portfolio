@@ -415,41 +415,80 @@
 }
 
 /* 4. Reveal on enter (components/night/reveal.tsx): plays once, the first time the
-   element is on screen. Things are hidden only while it is "armed" (after the script
-   has run), so without script or with reduced motion everything stands. */
+   element is on screen, after tasteskill.dev's feature cards. The card itself stands;
+   its words rise into place line by line, then the picture plays a short story of its
+   own. Things are hidden only while "armed" (after the script has run), so without
+   script or with reduced motion everything stands.
+   --k numbers the lines of a block, --c the chips in it. */
+:root {
+  --m-rise: 28px;
+  --m-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
 @media (prefers-reduced-motion: no-preference) {
-  /* .m-rise: each child fades up 16px, 70ms after the one before (Shipped cards). */
-  .m-rise[data-reveal="armed"] > * {
+  /* Lines: each .m-up rises 28px and fades in, 70ms after the one before. */
+  [data-reveal="armed"] .m-up {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, var(--m-rise), 0);
   }
-  .m-rise[data-reveal="in"] > * {
-    animation: m-rise 560ms var(--m-ease-enter) calc(var(--i, 0) * 70ms) both;
+  [data-reveal="in"] .m-up {
+    animation: m-up 900ms var(--m-ease-expo) calc(var(--k, 0) * 70ms) both;
   }
 
-  /* .m-bars: each platform's bar draws out, its skills fade in under it, then the
-     rows below slide in (Toolkit). --i numbers the platforms, --j the rows. */
-  .m-bars[data-reveal="armed"] .m-bar {
+  /* Chips: once the words are in, the chips tick in one by one, like a list being
+     checked off (Shipped stacks, Toolkit skills). */
+  [data-reveal="armed"] .m-chip {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.94);
+  }
+  [data-reveal="in"] .m-chip {
+    animation: m-chip 420ms var(--m-ease-expo) calc(var(--m-chips-at, 420ms) + var(--c, 0) * 45ms)
+      both;
+  }
+
+  /* Toolkit: each platform's colour bar draws out from the left as its card comes in. */
+  [data-reveal="armed"] .m-bar {
     transform: scaleX(0);
   }
-  .m-bars[data-reveal="armed"] :is(.m-skills, .m-row > *) {
+  [data-reveal="in"] .m-bar {
+    transform-origin: 0 50%;
+    animation: m-bar 700ms var(--m-ease-expo) 220ms both;
+  }
+
+  /* Shipped panel: the circle and the corner marks settle, then the app's screen rises
+     out of the panel's bottom edge, which cuts it. */
+  .showcase-panel[data-reveal="armed"] :is(.showcase-circle, .showcase-mark, .showcase-guides) {
     opacity: 0;
   }
-  .m-bars[data-reveal="in"] .m-bar {
-    transform-origin: 0 50%;
-    animation: m-bar 600ms var(--m-ease-enter) calc(var(--i, 0) * 120ms) both;
+  .showcase-panel[data-reveal="armed"] .showcase-stage {
+    transform: translate3d(0, 62%, 0);
   }
-  .m-bars[data-reveal="in"] .m-skills {
-    animation: m-fade 500ms ease-out calc(200ms + var(--i, 0) * 120ms) both;
+  .showcase-panel[data-reveal="in"] .showcase-guides {
+    animation: m-fade 700ms ease-out both;
   }
-  .m-bars[data-reveal="in"] .m-row > * {
-    animation: m-slide-in 450ms var(--m-ease-enter) calc(550ms + var(--j, 0) * 90ms) both;
+  .showcase-panel[data-reveal="in"] .showcase-circle {
+    animation: m-circle 1200ms var(--m-ease-expo) 80ms both;
+  }
+  .showcase-panel[data-reveal="in"] .showcase-mark {
+    animation: m-mark 600ms var(--m-ease-expo) calc(200ms + var(--k, 0) * 70ms) both;
+  }
+  .showcase-panel[data-reveal="in"] .showcase-stage {
+    animation: m-stage 1300ms var(--m-ease-expo) 180ms both;
   }
 }
-@keyframes m-rise {
+@keyframes m-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, var(--m-rise), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes m-chip {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.94);
   }
   to {
     opacity: 1;
@@ -464,13 +503,33 @@
     transform: scaleX(1);
   }
 }
-@keyframes m-slide-in {
+@keyframes m-circle {
   from {
     opacity: 0;
-    transform: translate3d(-8px, 0, 0);
+    scale: 0.82;
   }
   to {
     opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes m-mark {
+  from {
+    opacity: 0;
+    scale: 0.2;
+    rotate: -90deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes m-stage {
+  from {
+    transform: translate3d(0, 62%, 0);
+  }
+  to {
     transform: none;
   }
 }

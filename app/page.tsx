@@ -1,6 +1,5 @@
 import { ArrowRight, Mail, Phone } from "lucide-react";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { EnterSection, MaskWords } from "@/components/night/hero-enter";
 import { HeroTerminal } from "@/components/night/hero-terminal";
 import { Moment } from "@/components/night/moment";
@@ -8,7 +7,6 @@ import { ExperienceTimeline } from "@/components/night/timeline";
 import { GitHubIcon, LinkedInIcon } from "@/components/night/brand-icons";
 import { ShowcaseRow } from "@/components/night/shipped-showcase";
 import { Toolkit } from "@/components/night/toolkit";
-import { Reveal } from "@/components/night/reveal";
 import { person, releases } from "@/lib/resume";
 import { absoluteUrl, jsonLd } from "@/lib/site";
 
@@ -170,15 +168,16 @@ function Shipped() {
             <ArrowRight aria-hidden className="m-arrow size-4" />
           </Link>
         </div>
-        {/* Each app is a feature row (words beside its screen), sides alternating; the rows
-            rise into place one after another the first time the list is on screen. */}
-        <Reveal as="ul" className="m-rise grid gap-5">
+        {/* Each app is a feature row (words beside its screen), sides alternating. The rows
+            stand; as each comes on screen its words rise in and its screen rises out of the
+            panel (see shipped-showcase.tsx). */}
+        <ul className="grid gap-5">
           {shipped.map((s, i) => (
-            <li key={s.name} style={{ "--i": i } as CSSProperties}>
+            <li key={s.name}>
               <ShowcaseRow s={s} flip={i % 2 === 1} />
             </li>
           ))}
-        </Reveal>
+        </ul>
       </div>
     </section>
   );
@@ -212,10 +211,14 @@ function ContactBand() {
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(60%_70%_at_95%_0%,color-mix(in_oklab,var(--sunset-violet)_34%,transparent),transparent_70%),radial-gradient(40%_50%_at_100%_0%,color-mix(in_oklab,var(--sunset-orange)_26%,transparent),transparent_70%)]"
         />
+        {/* The words start to turn once the heading's top is 90% down the screen (from: 0.9)
+            and are all lit by the time its bottom is 70% down (to: 0.7), well before the
+            middle, instead of the kit's 0.85 to 0.45. */}
         <Moment
           as="h2"
           id="contact-title"
           moment="word-highlight"
+          opts='{"from":0.9,"to":0.7}'
           className="max-w-[18ch] text-[clamp(2rem,4.4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.04em] [text-wrap:balance]"
         >
           Let&apos;s build your next <strong>iOS</strong> release.
