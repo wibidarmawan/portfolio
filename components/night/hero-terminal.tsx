@@ -51,7 +51,7 @@ type LogEntry =
   | { id: number; kind: "command"; command: string };
 
 const HELP_ROWS: { cmd: CommandName; desc: string }[] = [
-  { cmd: "about", desc: "Role, iOS focus & location" },
+  { cmd: "about", desc: "Role, focus & location" },
   { cmd: "experience", desc: "Career timeline since 2021" },
   { cmd: "projects", desc: "Shipped apps & tech stacks" },
   { cmd: "skills", desc: "iOS, Android, web & tooling" },
@@ -205,9 +205,9 @@ function CommandOutput({
             {person.role} · {person.location} ({person.timezone})
           </p>
           <p className="text-prose">
-            I build and ship iOS apps end to end — architecture, SwiftUI &amp; UIKit interfaces,
-            testing, and App Store Connect releases — backed by real shipped work on Android
-            (Kotlin) and the web (Vue 3 + TypeScript).
+            I build and ship software end to end — architecture, interfaces, testing and
+            release — and I&apos;ve shipped native iOS (Swift), Android (Kotlin) and web (Vue 3 +
+            TypeScript). Mobile, web or a stack I haven&apos;t used yet: I&apos;ll take it on.
           </p>
           <p className="flex items-center gap-2 text-fog">
             <span aria-hidden className="size-1.5 rounded-full bg-android" />
@@ -341,7 +341,7 @@ function CommandOutput({
       return <p className="text-prose">/Users/christianto/portfolio</p>;
 
     case "uname":
-      return <p className="text-prose">Darwin christianto-mbp Swift/6.0 iOS-Engineer arm64</p>;
+      return <p className="text-prose">Darwin christianto-mbp Software-Engineer arm64</p>;
 
     default:
       return (

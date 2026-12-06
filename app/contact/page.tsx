@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: "Get in touch with Christianto Wibisono Darmawan about a senior iOS role or a freelance iOS project.",
+  description: "Get in touch with Christianto Wibisono Darmawan about a role or a freelance project, on any platform or stack.",
   path: "/contact",
 });
 
@@ -19,7 +19,7 @@ export default function ContactPage() {
       <PageHead
         title="Contact"
         moment="liquid-type"
-        lede="Hiring for a senior iOS role, or need an iOS app built? Send a message, or reach me directly."
+        lede="Hiring, or have a project to build: mobile, web or something else? Send a message, or reach me directly."
       />
       <main id="main" className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
         <ContactForm />

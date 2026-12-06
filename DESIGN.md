@@ -1,6 +1,6 @@
 ---
 name: Christianto W. Darmawan
-description: An iOS engineer's portfolio where one small component morphs between SwiftUI, Kotlin and Vue on a near-black, hairline-bordered night.
+description: A software engineer's portfolio where one small component morphs between SwiftUI, Kotlin and Vue on a near-black, hairline-bordered night.
 colors:
   night: "#0a0a0a"
   panel: "#111111"

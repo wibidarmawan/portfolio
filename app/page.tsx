@@ -37,7 +37,18 @@ const personData = {
   url: absoluteUrl("/"),
   address: { "@type": "PostalAddress", addressLocality: "Jakarta", addressCountry: "ID" },
   sameAs: [person.github.url, person.linkedin.url],
-  knowsAbout: ["iOS development", "Swift", "SwiftUI", "The Composable Architecture", "Android", "Vue.js"],
+  knowsAbout: [
+    "Software development",
+    "Mobile app development",
+    "Web development",
+    "iOS",
+    "Swift",
+    "SwiftUI",
+    "Android",
+    "Kotlin",
+    "Vue.js",
+    "TypeScript",
+  ],
   alumniOf: { "@type": "CollegeOrUniversity", name: "Sam Ratulangi University" },
 };
 
@@ -83,9 +94,9 @@ function Hero() {
           {person.role} · {person.location.split(",")[0]}, {person.timezone}
         </p>
         <p className="m-follow mt-4 max-w-[38rem] text-[1.0625rem] leading-relaxed text-prose [--f:1]">
-          I build and ship iOS apps end to end — from architecture and SwiftUI interfaces to App
-          Store Connect — and I&apos;ve shipped on Android and the web myself. Explore my work
-          through the terminal or scroll below.
+          I build and ship software end to end — native iOS and Android apps, web frontends, and
+          whatever stack your project runs on. Explore my work through the terminal or scroll
+          below.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
@@ -192,7 +203,7 @@ function ToolkitSection() {
         <SectionHead
           id="toolkit-title"
           title="Toolkit"
-          lede="iOS is where I go deepest; Android and the web are where I've shipped too."
+          lede="The stacks I've shipped with so far. A new one is just the next thing to learn."
         />
         <Toolkit />
       </div>
@@ -221,7 +232,7 @@ function ContactBand() {
           opts='{"from":0.9,"to":0.7}'
           className="max-w-[18ch] text-[clamp(2rem,4.4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.04em] [text-wrap:balance]"
         >
-          Let&apos;s build your next <strong>iOS</strong> release.
+          Let&apos;s build your next <strong>project</strong>, on any stack.
         </Moment>
         <p className="mt-5 max-w-[36rem] text-lg text-fog">{person.availability}</p>
         <div className="mt-9 flex flex-wrap gap-3">

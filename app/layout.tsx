@@ -22,7 +22,7 @@ const geistMono = localFont({
 });
 
 const description =
-  "iOS engineer in Jakarta who has shipped on iOS, Android and the web. Open to senior iOS roles and freelance iOS work.";
+  "Software engineer in Jakarta who has shipped on iOS, Android and the web. Open to full-time roles and freelance projects, on any platform or stack.";
 
 export const metadata: Metadata = {
   ...pageMetadata({ description, path: "/" }),
