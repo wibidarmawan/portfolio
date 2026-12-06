@@ -625,6 +625,94 @@
   }
 }
 
+/* Hero terminal aurora (components/night/hero-terminal.tsx): three soft sunset blobs
+   behind the terminal, each drifting on its own slow loop (17s, 21s and 25s, back and
+   forth), so the glow never repeats the same way twice. Only transforms move, so the
+   browser slides the blurred blobs without repainting them. They stand still under reduced
+   motion and pause while the terminal is off screen. */
+.term-aurora {
+  position: absolute;
+  inset: -2.5rem;
+  z-index: -1;
+  pointer-events: none;
+  opacity: calc(var(--term-halo-opacity) * 1.7);
+  transition: opacity 300ms ease;
+}
+.group:hover .term-aurora {
+  opacity: calc(var(--term-halo-opacity) * 2.2);
+}
+.term-aurora__blob {
+  position: absolute;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--blob), transparent);
+  filter: blur(24px);
+  will-change: transform;
+}
+.term-aurora__blob--amber {
+  --blob: var(--sunset-amber);
+  left: -6%;
+  bottom: -22%;
+}
+.term-aurora__blob--orange {
+  --blob: var(--sunset-orange);
+  left: 22%;
+  bottom: -30%;
+}
+.term-aurora__blob--violet {
+  --blob: var(--sunset-violet);
+  right: -6%;
+  top: -24%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .term-aurora__blob--amber {
+    animation: aurora-a 17s ease-in-out infinite alternate;
+  }
+  .term-aurora__blob--orange {
+    animation: aurora-b 21s ease-in-out -6s infinite alternate;
+  }
+  .term-aurora__blob--violet {
+    animation: aurora-c 25s ease-in-out -11s infinite alternate;
+  }
+  .term-aurora[data-paused] .term-aurora__blob {
+    animation-play-state: paused;
+  }
+}
+@keyframes aurora-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28%, -14%, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(52%, 4%, 0) scale(0.92);
+  }
+}
+@keyframes aurora-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(38%, -10%, 0) scale(0.9);
+  }
+  100% {
+    transform: translate3d(-20%, -18%, 0) scale(1.12);
+  }
+}
+@keyframes aurora-c {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-34%, 16%, 0) scale(1.18);
+  }
+  100% {
+    transform: translate3d(-12%, 34%, 0) scale(0.94);
+  }
+}
+
 /* Hero terminal tilt: the framed terminal starts leaning back (its top edge further away)
    and a little smaller, and straightens to flat and full size over the first 40% of a
    screen of scroll, both ways. Tied to the scrollbar with a scroll timeline, so browsers

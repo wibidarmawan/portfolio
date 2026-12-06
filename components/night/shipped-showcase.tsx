@@ -16,6 +16,8 @@ import type { Platform, Release } from "@/lib/resume";
 // one by one (.m-chip, --c); the first time the panel is on screen its circle and corner
 // marks settle and the screen rises out of the bottom edge. Words and panel reveal on their
 // own, so on a phone, where the panel sits under the words, it still plays when it arrives.
+// Both wait until they are a quarter of the way up the screen (REVEAL_AT), a little later
+// than the rest of the page, so the row is well in view when it plays.
 
 type Shipped = Release["shipped"][number] & {
   company: string;
@@ -25,6 +27,8 @@ type Shipped = Release["shipped"][number] & {
 
 const DOT: Record<Platform, string> = { iOS: "bg-ios", Android: "bg-android", Web: "bg-web" };
 
+const REVEAL_AT = 0.25;
+
 // The order of a line or mark in its entrance (70ms apart).
 const k = (n: number) => ({ "--k": n }) as CSSProperties;
 
@@ -32,6 +36,7 @@ export function ShowcaseRow({ s, flip }: { s: Shipped; flip: boolean }) {
   return (
     <article className="grid overflow-hidden rounded-[1.75rem] border border-line bg-panel p-2 md:grid-cols-2">
       <Reveal
+        at={REVEAL_AT}
         className={cn(
           "flex flex-col justify-center px-5 py-8 sm:px-8 md:px-12 md:py-14",
           flip && "md:order-2",
@@ -111,7 +116,7 @@ export function ShowcaseRow({ s, flip }: { s: Shipped; flip: boolean }) {
 
 function Panel({ tone = "var(--color-brand)", children }: { tone?: string; children: React.ReactNode }) {
   return (
-    <Reveal className="showcase-panel" style={{ "--tone": tone } as CSSProperties}>
+    <Reveal at={REVEAL_AT} className="showcase-panel" style={{ "--tone": tone } as CSSProperties}>
       <span aria-hidden className="showcase-circle" />
       <span aria-hidden className="showcase-guides" />
       {(["tl", "tr", "bl", "br"] as const).map((c, i) => (

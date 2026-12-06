@@ -374,6 +374,19 @@ export function HeroTerminal() {
   const [tabCycleIdx, setTabCycleIdx] = useState(0);
   const [entries, setEntries] = useState<LogEntry[]>([{ id: 0, kind: "welcome" }]);
 
+  // The aurora drifts only while it is on screen: off screen its blobs pause, so the page
+  // spends nothing on a glow nobody can see.
+  const auroraRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = auroraRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => {
+      el.toggleAttribute("data-paused", !entry.isIntersecting);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   // Scroll only the internal terminal log when entries change.
   useEffect(() => {
     const el = logRef.current;
@@ -534,6 +547,13 @@ export function HeroTerminal() {
         aria-hidden
         className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] [background:linear-gradient(to_top_right,var(--sunset-amber),var(--sunset-orange)_32%,var(--sunset-violet)_68%,var(--sunset-indigo))] opacity-[var(--term-halo-opacity)] blur-3xl transition-opacity duration-300 group-hover:opacity-35 md:-inset-10"
       />
+      {/* Over it, three soft blobs of the same colours drift slowly round the frame, so the
+          glow moves like light through a window (.term-aurora in globals.css). */}
+      <div ref={auroraRef} aria-hidden className="term-aurora">
+        <span className="term-aurora__blob term-aurora__blob--amber" />
+        <span className="term-aurora__blob term-aurora__blob--orange" />
+        <span className="term-aurora__blob term-aurora__blob--violet" />
+      </div>
 
       <div className="overflow-hidden rounded-xl border border-line bg-[var(--term-bg)] shadow-[var(--term-shadow)] backdrop-blur-xl transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-snow">
         {/* Window chrome */}

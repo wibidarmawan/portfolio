@@ -34,14 +34,14 @@ export const metadata: Metadata = {
 };
 
 // Runs synchronously before first paint: applies saved or system color theme
-// (light by default) and starts the hero entrance unless reduced motion is set.
-const BOOT_SCRIPT = `(function(){try{var d=document.documentElement;var pref=localStorage.getItem("portfolio-theme")||"light";var resolved=pref==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(pref==="dark"?"dark":"light");d.setAttribute("data-theme",resolved);d.setAttribute("data-theme-pref",pref);d.classList.add("mo-js");setTimeout(function(){d.classList.add("mo-safe")},2500);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("m-enter");window.__mEnterAt=performance.now();setTimeout(function(){d.classList.add("m-enter-done")},700)}catch(e){}})()`;
+// (dark by default) and starts the hero entrance unless reduced motion is set.
+const BOOT_SCRIPT = `(function(){try{var d=document.documentElement;var pref=localStorage.getItem("portfolio-theme")||"dark";var resolved=pref==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(pref==="light"?"light":"dark");d.setAttribute("data-theme",resolved);d.setAttribute("data-theme-pref",pref);d.classList.add("mo-js");setTimeout(function(){d.classList.add("mo-safe")},2500);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("m-enter");window.__mEnterAt=performance.now();setTimeout(function(){d.classList.add("m-enter-done")},700)}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="light"
+      data-theme="dark"
       data-motion
       className={`${geist.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
