@@ -59,7 +59,7 @@ export const releases: Release[] = [
     period: "Jun 2025 – now",
     newPlatforms: [],
     changes: [
-      "Since mid-2026, the only iOS engineer: own the whole iOS lifecycle, from architecture, code and tests to App Store submission and post-release maintenance.",
+      "The only iOS engineer: own the whole iOS lifecycle, from architecture, code and tests to App Store submission and post-release maintenance.",
       "Lead the iOS product roadmap with product managers, turning business requirements into technical specs.",
       "Run App Store Connect end to end: provisioning profiles, certificates, TestFlight and Apple's review guidelines.",
       "Led the modularization of TribunX: moved its features into a modular local Swift package (TribunXKit), where TCA feature modules never import each other and open other screens through a shared screen factory.",
@@ -74,7 +74,7 @@ export const releases: Release[] = [
         writeup: "tribunx-modularization",
         link: "https://apps.apple.com/id/app/tribunx/id6448592070",
         summary:
-          "Tribun Network's national news app. Since mid-2026 I'm its only iOS engineer, and I led its modularization into a local Swift package.",
+          "Tribun Network's national news app. I'm its only iOS engineer, and I led its modularization into a local Swift package.",
         tone: "#1d6fe0",
         visual: {
           src: "/images/shipped/tribunx-home.webp",
