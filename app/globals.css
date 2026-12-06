@@ -220,6 +220,7 @@
   --tw-prose-th-borders: var(--border-strong);
   --tw-prose-td-borders: var(--border-hairline);
   max-width: 68ch;
+  min-width: 0;
   font-size: 1.0625rem;
   line-height: 1.75;
 }
@@ -237,9 +238,20 @@
   font-weight: 500;
 }
 .writeup :where(pre) {
+  max-width: 100%;
+  overflow-x: auto;
   border: 1px solid var(--border-hairline);
   border-radius: 0.75rem;
   font-family: var(--font-geist-mono);
+}
+/* On a phone, a table wider than the screen scrolls sideways on its own instead of
+   widening the page. Wider screens keep it a full-width table. */
+@media (max-width: 639px) {
+  .writeup :where(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
 }
 .writeup :where(img, video) {
   border-radius: 0.75rem;
@@ -249,7 +261,12 @@
 .writeup :where(code):not(:where(pre *))::after {
   content: none;
 }
+/* Inline code wraps anywhere when a long name (a full Swift method signature) cannot fit
+   on the line, so it never pushes the page wider than a phone's screen. */
 .writeup :where(code):not(:where(pre *)) {
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
   font-family: var(--font-geist-mono);
   font-size: 0.875em;
   font-weight: 500;

@@ -4,8 +4,10 @@ import { person } from "@/lib/resume";
 // The site's public address, used for share previews, canonical links and the sitemap.
 // Set SITE_URL when deploying (e.g. https://yourname.dev). On Vercel the production
 // domain is used automatically; locally it falls back to the dev server.
+// `||`, not `??`: an empty SITE_URL (set but left blank) falls back too, instead of
+// failing the build on new URL("").
 export const siteUrl = new URL(
-  process.env.SITE_URL ??
+  process.env.SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
