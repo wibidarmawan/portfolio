@@ -3,7 +3,7 @@
 @import "shadcn/tailwind.css";
 @plugin "@tailwindcss/typography";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .ts-dark, .ts-dark *));
 
 @theme inline {
   /* Dual-theme semantic palette */
@@ -24,7 +24,7 @@
   --color-snow: var(--text-ink);
   --color-snow-pure: var(--text-ink-pure);
 
-  --color-gold: var(--accent-gold);
+  --color-brand: var(--brand);
   --color-ios: var(--plat-ios);
   --color-android: var(--plat-android);
   --color-web: var(--plat-web);
@@ -55,33 +55,37 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
+/* Warm palette after tasteskill.dev: cream and dark brown grounds, an orange accent.
+   .ts-dark keeps a region dark in both themes (the hero, the contact band, the footer,
+   the nav pill): it re-declares the dark tokens, so every utility inside reads them. */
 :root,
-[data-theme="dark"] {
+[data-theme="dark"],
+.ts-dark {
   color-scheme: dark;
-  --bg: #0a0a0a;
-  --surface: #111111;
-  --surface-raised: #161616;
-  --border-hairline: #262626;
-  --border-strong: #3a3a3a;
-  --rule-dim: #5a5a5a;
-  --text-dim: #8a8a8a;
-  --text-muted: #a1a1a1;
-  --text-prose: #cfcfcf;
-  --text-ink: #ededed;
+  --bg: #120a06;
+  --surface: #1b120c;
+  --surface-raised: #231710;
+  --border-hairline: #33241a;
+  --border-strong: #4a3627;
+  --rule-dim: #6e5847;
+  --text-dim: #9a8676;
+  --text-muted: #b5a191;
+  --text-prose: #d9cabd;
+  --text-ink: #f6eee6;
   --text-ink-pure: #ffffff;
 
   /* Site accent: links, timeline rail, selection, highlights. Platform colors stay separate. */
-  --accent-gold: #d4af37;
+  --brand: #ff6a2b;
   --plat-ios: #0a84ff;
   --plat-android: #3ddc84;
   --plat-web: #f5a524;
   --plat-danger: #ff6b6b;
 
   --grid-line: rgba(255, 255, 255, 0.045);
-  --term-chrome: rgba(20, 20, 22, 0.88);
-  --term-bg: rgba(15, 15, 17, 0.84);
-  --term-log-top: rgba(12, 12, 14, 0.92);
-  --term-log-bottom: rgba(17, 17, 20, 0.72);
+  --term-chrome: rgba(30, 20, 13, 0.9);
+  --term-bg: rgba(22, 14, 9, 0.86);
+  --term-log-top: rgba(18, 11, 7, 0.92);
+  --term-log-bottom: rgba(26, 17, 11, 0.74);
   --term-inset: rgba(0, 0, 0, 0.28);
   --term-shadow: 0 24px 64px -18px rgba(0, 0, 0, 0.78);
   --term-prompt: #3ddc84;
@@ -112,46 +116,50 @@
   --ink: var(--text-ink);
   --muted: var(--text-muted);
   --line: var(--border-hairline);
-  --p-inv-bg: #ededed;
-  --p-inv-ink: #0a0a0a;
+  --p-inv-bg: #f6eee6;
+  --p-inv-ink: #1a0e08;
   --p-inv-muted: #5a5a5a;
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #fafafa;
+  --bg: #f8f4ee;
   --surface: #ffffff;
-  --surface-raised: #f4f4f5;
-  --border-hairline: #e4e4e7;
-  --border-strong: #c4c4cc;
-  --rule-dim: #a1a1aa;
-  --text-dim: #71717a;
-  --text-muted: #52525b;
-  --text-prose: #3f3f46;
-  --text-ink: #0a0a0a;
+  --surface-raised: #f2ece4;
+  --border-hairline: #e9e0d5;
+  --border-strong: #d6c9b9;
+  --rule-dim: #b3a493;
+  --text-dim: #7a6a5c;
+  --text-muted: #5e4f43;
+  --text-prose: #3d2f25;
+  --text-ink: #1a0e08;
   --text-ink-pure: #000000;
 
-  /* Deeper gold so accent text keeps 4.5:1 on the light surfaces. */
-  --accent-gold: #8b6914;
+  /* Deeper orange so accent text keeps 4.5:1 on cream. */
+  --brand: #c2410c;
   --plat-ios: #0066cc;
   --plat-android: #15803d;
   --plat-web: #b45309;
   --plat-danger: #dc2626;
 
-  --grid-line: rgba(10, 10, 10, 0.045);
-  --term-chrome: rgba(244, 244, 246, 0.9);
-  --term-bg: rgba(255, 255, 255, 0.86);
-  --term-log-top: rgba(255, 255, 255, 0.94);
-  --term-log-bottom: rgba(246, 246, 248, 0.78);
+  --grid-line: rgba(26, 14, 8, 0.05);
+  --term-chrome: rgba(242, 236, 228, 0.92);
+  --term-bg: rgba(255, 255, 255, 0.88);
+  --term-log-top: rgba(255, 255, 255, 0.95);
+  --term-log-bottom: rgba(248, 244, 238, 0.8);
   --term-inset: rgba(0, 0, 0, 0.05);
   --term-shadow: 0 24px 54px -18px rgba(10, 10, 10, 0.14);
   --term-prompt: #15803d;
   --term-halo-opacity: 0.22;
 
   /* Taste Skill kit inverse tokens */
-  --p-inv-bg: #0a0a0a;
-  --p-inv-ink: #fafafa;
-  --p-inv-muted: #71717a;
+  --p-inv-bg: #1a0e08;
+  --p-inv-ink: #f8f4ee;
+  --p-inv-muted: #7a6a5c;
+}
+
+.ts-dark {
+  color: var(--text-ink);
 }
 
 @layer base {
@@ -161,24 +169,20 @@
   html {
     @apply font-sans;
     background: var(--bg);
-    scroll-behavior: smooth;
+    /* No CSS smooth scrolling: Lenis (components/night/smooth-scroll.tsx) smooths the wheel,
+       and the two together fight each other. */
     scrollbar-color: var(--border-strong) var(--bg);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
   }
   body {
     @apply bg-background text-foreground;
   }
   ::selection {
-    background: color-mix(in oklab, var(--accent-gold) 35%, transparent);
+    background: color-mix(in oklab, var(--brand) 35%, transparent);
     color: var(--text-ink-pure);
   }
   input,
   textarea {
-    caret-color: var(--accent-gold);
+    caret-color: var(--brand);
   }
   p,
   li,
@@ -282,12 +286,13 @@
   --container: 72rem;
   --pad: 1.25rem;
   --section: 6rem;
-  --nav-h: 104px;
+  /* The floating nav pill with its 12px gap: links in a second row on phones. */
+  --nav-h: 116px;
   --r-lg: 12px;
 }
 @media (min-width: 640px) {
   :root {
-    --nav-h: 64px;
+    --nav-h: 76px;
   }
 }
 @media (min-width: 768px) {
@@ -297,7 +302,7 @@
 }
 [data-moment],
 [data-big-scene] {
-  --accent: var(--accent-gold);
+  --accent: var(--brand);
 }
 
 /* 1. Hero entrance */
@@ -460,7 +465,7 @@
   --guide: color-mix(in oklab, white 16%, transparent);
   background:
     radial-gradient(120% 70% at 50% 115%, color-mix(in oklab, var(--tone) 60%, transparent), transparent 70%),
-    linear-gradient(180deg, color-mix(in oklab, var(--tone) 14%, #0a0a0a), color-mix(in oklab, var(--tone) 28%, #0a0a0a));
+    linear-gradient(180deg, color-mix(in oklab, var(--tone) 14%, var(--bg)), color-mix(in oklab, var(--tone) 28%, var(--bg)));
 }
 .showcase-guides {
   position: absolute;
@@ -530,6 +535,30 @@
 @media (min-width: 768px) {
   .showcase-panel {
     min-height: 30rem;
+  }
+}
+
+/* Hero terminal tilt: the framed terminal starts leaning back (its top edge further away)
+   and a little smaller, and straightens to flat and full size over the first 40% of a
+   screen of scroll, both ways. Tied to the scrollbar with a scroll timeline, so browsers
+   without one (and reduced motion) show it flat. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .hero-tilt {
+      transform-origin: 50% 100%;
+      animation: hero-tilt linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 40vh;
+      will-change: transform;
+    }
+  }
+}
+@keyframes hero-tilt {
+  from {
+    transform: rotateX(22deg) scale(0.9);
+  }
+  to {
+    transform: none;
   }
 }
 

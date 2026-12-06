@@ -257,6 +257,15 @@ export const firstShipped: Record<Platform, string> = {
   Web: "2024",
 };
 
+// The iOS skills from `compatibility`, grouped for the home page Toolkit card. Keep the two
+// in step: every iOS skill listed there appears in exactly one group here.
+export const iosToolkit: { label: string; items: string[] }[] = [
+  { label: "Language and UI", items: ["Swift", "SwiftUI", "UIKit", "SnapKit"] },
+  { label: "Architecture", items: ["TCA", "MVVM", "Clean Architecture", "RxSwift"] },
+  { label: "Data and networking", items: ["Core Data", "Moya"] },
+  { label: "Packages", items: ["SPM", "CocoaPods"] },
+];
+
 export const compatibility: { label: string; value: string }[] = [
   {
     label: "iOS",

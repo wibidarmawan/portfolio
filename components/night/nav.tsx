@@ -17,12 +17,16 @@ function isCurrent(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-// Sticky top bar on every page. On phones the links sit in a second row.
+// A floating dark pill at the top of every page (dark in both themes). On phones the links
+// sit in a second row inside it.
 export function NightNav() {
   const pathname = usePathname();
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-night/80 backdrop-blur-md">
-      <nav aria-label="Primary" className="mx-auto max-w-6xl px-5 md:px-8">
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
+      <nav
+        aria-label="Primary"
+        className="ts-dark mx-auto max-w-6xl rounded-2xl border border-line/80 bg-[color-mix(in_oklab,var(--surface)_86%,transparent)] px-4 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.45)] backdrop-blur-md sm:px-5"
+      >
         <div className="flex h-16 items-center justify-between gap-4 sm:gap-6">
           <Link
             href="/"

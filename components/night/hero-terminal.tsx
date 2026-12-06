@@ -105,7 +105,7 @@ function ContactOutput() {
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-dim">Email:</span>
-        <a href={`mailto:${person.email}`} className="text-gold hover:underline">
+        <a href={`mailto:${person.email}`} className="text-brand hover:underline">
           {person.email}
         </a>
         <button
@@ -150,7 +150,7 @@ function ContactOutput() {
       <p>
         <Link
           href="/contact"
-          className="inline-flex items-center gap-1 text-xs text-gold hover:underline"
+          className="inline-flex items-center gap-1 text-xs text-brand hover:underline"
         >
           Open contact form
           <ArrowUpRight aria-hidden className="size-3.5" />
@@ -183,7 +183,7 @@ function CommandOutput({
                 <button
                   type="button"
                   onClick={() => onRunShortcut(row.cmd)}
-                  className="w-fit text-left font-medium text-gold underline-offset-4 hover:underline"
+                  className="w-fit text-left font-medium text-brand underline-offset-4 hover:underline"
                 >
                   {row.cmd}
                 </button>
@@ -220,7 +220,7 @@ function CommandOutput({
       return (
         <div className="space-y-1">
           <p className="text-snow">
-            {person.shortName} · <span className="text-gold">{person.role}</span>
+            {person.shortName} · <span className="text-brand">{person.role}</span>
           </p>
           <p className="text-fog">
             {person.location} ({person.timezone})
@@ -269,7 +269,7 @@ function CommandOutput({
           <p className="pt-1">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-1 text-xs text-gold hover:underline"
+              className="inline-flex items-center gap-1 text-xs text-brand hover:underline"
             >
               Open full Projects index
               <ArrowUpRight aria-hidden className="size-3.5" />
@@ -328,7 +328,7 @@ function CommandOutput({
                 key={dir}
                 type="button"
                 onClick={() => onRunShortcut(dir)}
-                className="text-gold hover:underline"
+                className="text-brand hover:underline"
               >
                 {dir}/
               </button>
@@ -532,7 +532,7 @@ export function HeroTerminal() {
       {/* Soft multi-hue ambient aura behind the terminal only */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-tr from-amber-200 via-gold to-yellow-700 opacity-[var(--term-halo-opacity)] blur-3xl transition-opacity duration-300 group-hover:opacity-35 md:-inset-10"
+        className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-tr from-orange-300 via-brand to-red-700 opacity-[var(--term-halo-opacity)] blur-3xl transition-opacity duration-300 group-hover:opacity-35 md:-inset-10"
       />
 
       <div className="overflow-hidden rounded-xl border border-line bg-[var(--term-bg)] shadow-[var(--term-shadow)] backdrop-blur-xl transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-snow">
@@ -658,7 +658,7 @@ export function HeroTerminal() {
                       onClick={() => executeCommand(m)}
                       className={cn(
                         "hover:text-snow",
-                        m === input ? "font-medium text-gold" : "text-fog",
+                        m === input ? "font-medium text-brand" : "text-fog",
                       )}
                     >
                       {m}

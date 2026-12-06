@@ -7,11 +7,11 @@ import { person } from "@/lib/resume";
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
-const INK = "#ededed";
-const MUTED = "#a1a1a1";
-const DIM = "#5a5a5a";
+const INK = "#f6eee6";
+const MUTED = "#b5a191";
+const DIM = "#4a3627";
 const IOS = "#0a84ff";
-const GOLD = "#d4af37";
+const BRAND = "#ff6a2b";
 const PLATFORMS = [
   { label: "iOS", color: IOS },
   { label: "Android", color: "#3ddc84" },
@@ -38,14 +38,14 @@ export function renderOgImage({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "#0a0a0a",
+          background: "#120a06",
           backgroundImage:
-            "radial-gradient(circle at 85% 0%, rgba(212,175,55,0.2), transparent 55%)",
+            "radial-gradient(circle at 85% 0%, rgba(255,106,43,0.28), transparent 55%)",
           color: INK,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 28, color: MUTED }}>
-          <div style={{ width: 14, height: 14, borderRadius: 999, background: GOLD }} />
+          <div style={{ width: 14, height: 14, borderRadius: 999, background: BRAND }} />
           {eyebrow}
         </div>
 

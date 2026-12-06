@@ -11,8 +11,8 @@ export function ExperienceTimeline({ releases }: { releases: Release[] }) {
   return (
     <Scrub start={0.7} end={0.62}>
       <ol className="relative border-y border-line">
-        <div aria-hidden className="absolute bottom-0 left-[5px] top-0 w-[3px] rounded-full bg-gold/15">
-          <div className="m-rail-fill absolute inset-0 rounded-full bg-gradient-to-b from-gold via-gold to-gold/40 shadow-[0_0_10px_var(--color-gold)]" />
+        <div aria-hidden className="absolute bottom-0 left-[5px] top-0 w-[3px] rounded-full bg-brand/15">
+          <div className="m-rail-fill absolute inset-0 rounded-full bg-gradient-to-b from-brand via-brand to-brand/40 shadow-[0_0_10px_var(--color-brand)]" />
         </div>
         {releases.map((r, i) => (
           <Role key={r.id} release={r} first={i === 0} />
@@ -34,9 +34,9 @@ function Role({ release: r, first }: { release: Release; first: boolean }) {
       {/* Node on the rail */}
       <span
         aria-hidden
-        className="absolute left-0 top-9 flex size-[13px] items-center justify-center rounded-full border-2 border-gold bg-night md:top-11"
+        className="absolute left-0 top-9 flex size-[13px] items-center justify-center rounded-full border-2 border-brand bg-night md:top-11"
       >
-        <span className="m-role-node size-[5px] rounded-full bg-gold" />
+        <span className="m-role-node size-[5px] rounded-full bg-brand" />
       </span>
 
       <div className="space-y-2">

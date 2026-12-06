@@ -1,0 +1,187 @@
+export const metadata = {
+  title: "Offline-first uploads on iOS",
+  summary:
+    "How a field-reporting app keeps photos and video moving through dead zones, app kills and expired sessions: a background URLSession, a persisted outbox, and retries that can tell an outage from a bad server.",
+  date: "2026-12-06",
+  tags: ["Swift", "URLSession", "Offline-first", "iOS"],
+};
+
+Tribun NewsRoom is the app Tribun's regional journalists use to file stories, photos and
+video from the field. The field is the problem: a reporter might shoot a flood from a boat, file
+from a village with one bar of signal, then lock the phone and drive home. The app gets
+suspended, sometimes killed, and the connection comes and goes the whole time.
+
+So the app works by one rule: **anything a reporter files is never lost, and they never wait
+for the network to finish.** Tapping Send saves the story on the device and returns
+immediately. Everything after that is the app's job.
+
+This post is how the upload side works, and the mistakes that shaped it.
+
+## Two queues, not one
+
+A story is a small JSON request with attachments: photos, audio and video files that can
+be hundreds of megabytes. Those two halves have very different needs, so they go through
+two different queues.
+
+| | Attachments (files) | The story itself (JSON) |
+| --- | --- | --- |
+| Size | Up to hundreds of MB | A few KB |
+| Runs while the app is suspended or killed | Yes, on a background `URLSession` | No, only while the app runs |
+| Waits for | A connection | Its attachments, and a connection |
+
+The **outbox** uploads files. The **submission queue** holds each story until every
+attachment it references has uploaded, then sends the story request once. A story never
+goes out pointing at a photo the server doesn't have yet.
+
+## A background session, not your HTTP client
+
+The rest of the app talks to the API through Moya. Uploads can't: Alamofire, and so Moya,
+can't run on `URLSessionConfiguration.background`. On a default session, a transfer dies
+when the app is suspended or the phone locks. On a background session, the system carries
+the transfer itself. It keeps going while the app is suspended, survives the app being
+killed, and relaunches the app to report the result.
+
+```swift
+let configuration = URLSessionConfiguration.background(withIdentifier: "com.example.uploads")
+configuration.isDiscretionary = false        // don't let iOS postpone it for a better moment
+configuration.sessionSendsLaunchEvents = true // relaunch the app when transfers finish
+configuration.allowsCellularAccess = true
+configuration.timeoutIntervalForResource = 7 * 24 * 60 * 60 // a week, not the default
+```
+
+The identifier has to be the same on every launch. It's the only way the system can give
+back transfers that were in flight when the app was killed.
+
+## Upload from a file, never from `Data`
+
+A background session only uploads from a file, and that's a good rule anyway. A
+300 MB video held in memory gets the app killed by the system for using too much memory.
+For multipart requests, the app writes the whole body (boundaries and all) to a temporary
+file first, then uploads that file.
+
+One gotcha: **store file paths relative to your app's container, not as absolute
+URLs.** The container's absolute path changes when the app is updated. A queue saved before
+an update, full of absolute paths, points at nothing after it.
+
+## The outbox is a database, not an array
+
+Every upload is a record saved in Core Data, so it survives the app being killed. Each record
+keeps two things apart:
+
+- **What to send:** the file, the destination and the non-secret headers. This never changes,
+  so a retry never has to rebuild the request.
+- **What the queue is doing about it:** `pending`, `uploading`, `succeeded` or `failed`; the
+  background task's identifier; the attempt count; and when the next attempt is allowed.
+
+Credentials are never saved with the queue. They're added to the request each time a transfer
+starts, so a queue on disk never holds a token.
+
+## Surviving a relaunch
+
+When background transfers finish while the app isn't running, iOS launches it in the
+background, with no window, and calls
+`application(_:handleEventsForBackgroundURLSession:completionHandler:)`. SwiftUI's `App` has
+no hook for this, so the app keeps a small `UIApplicationDelegate` whose only job is to catch
+it.
+
+Three details matter here:
+
+1. **Store the completion handler and call it later**, in
+   `urlSessionDidFinishEvents(forBackgroundURLSession:)`, on the main queue. Call it too early
+   and iOS stops delivering events for that session.
+2. **Buffer events until someone is listening.** Recreating the session makes the system
+   replay the events it was holding right away, often before the outbox has attached as the
+   delegate's observer. Without a buffer, a completion arrives in that gap, gets dropped, and
+   its upload waits forever for a callback that already came.
+3. **Reconcile on launch.** Ask the session which tasks it's still tracking
+   (`getAllTasks`). Any record the store thinks is `uploading` that the system has never heard
+   of was lost with the process, so it goes back to `pending`.
+
+## Retrying without hammering
+
+Every failure is classified once, in one place, so every caller follows the same rule:
+
+| Failure | Retry? |
+| --- | --- |
+| No connection, timeout, `5xx` | Yes, with backoff |
+| `429 Too Many Requests` | Yes: the request is fine, the server asked us to slow down |
+| `401 Unauthorized` | Refresh the session first, then retry once |
+| Other `4xx`, missing file | No: it will fail the same way every time |
+
+The backoff for large uploads starts at 30 seconds and triples, capped at an hour: 30 s,
+90 s, 4.5 min, 13.5 min, 40.5 min, then hourly, for up to ten attempts. Each delay is
+shortened by a random amount of up to 20%, so the uploads queued during one outage don't
+all hit the server in the same second when the signal returns. The jitter only ever
+shortens, so the one-hour cap stays a real cap.
+
+The schedule is a plain value type with the randomness passed in, so it's tested on its
+own:
+
+```swift
+func delay(afterAttempts attempts: Int, randomness: Double) -> TimeInterval {
+  guard attempts > 0 else { return 0 }
+  let capped = min(initialDelay * pow(multiplier, Double(attempts - 1)), maximumDelay)
+  return capped - capped * jitterFraction * randomness
+}
+```
+
+**When the connection comes back, waiting uploads become ready immediately.** A delay
+scheduled during an outage measured the outage, not the server. Before this, a photo that
+failed three times while the reporter was offline sat for several minutes after the signal
+returned, holding its whole story back. The attempt count stays as it is, so a server that
+really is failing still runs out of retries.
+
+For `401`, the refresh comes before the resend, not after. Otherwise the app would upload an
+entire video only to get another `401` while the refresh was still failing.
+
+## Don't trust a single network monitor
+
+Connectivity comes from `NWPathMonitor`, wrapped in an `ObservableObject` for SwiftUI. It
+reports whether the network is usable and, as a separate flag, whether it's expensive
+(cellular, or Low Data Mode), so a large transfer could later wait for a cheaper network
+without holding back small requests.
+
+The surprise: **a path monitor can miss the connection coming back** and keep reporting
+offline, which silently holds every queue. So the app replaces the monitor with a fresh one
+whenever it returns to the foreground, and every 10 seconds while it believes it's offline.
+A new monitor reports the current path straight away and costs almost nothing.
+
+## The upload that might have landed
+
+The hardest case: the whole file was sent, then the connection dropped before the server
+answered. The server may already have stored it.
+
+For an endpoint that accepts an `Idempotency-Key`, or one that only stages files, resending
+is safe. For one that files the upload for good with no idempotency, a resend could publish a
+photo twice. So each upload records whether it's safe to send again after a full body, and
+the moment its last byte went out. When an unsafe one ends that way, it stops as an
+**unknown outcome** instead of retrying, and the app asks the reporter what to do.
+
+## Concurrency
+
+The outbox and the submission queue are both Swift `actor`s. Their state is touched by a
+reporter's tap, the network monitor, the background session's delegate queue and timed
+retries, and the changes span `await`s on the store, which a lock can't safely cover.
+
+Two rules kept it correct:
+
+- **One drain at a time.** A drain requested while one is running sets a flag, and the running
+  drain loops once more. Otherwise an enqueue and a reconnect landing together both read the
+  same pending items and start each of them twice.
+- **Keep transfer callbacks off the main actor.** Progress arrives many times a second during
+  a large upload. Hopping to the main actor for each one stutters the UI for the whole
+  transfer.
+
+## If you're building this
+
+- Use a background `URLSession` for anything bigger than a small request. Your HTTP client
+  probably can't.
+- Upload from files, and store paths relative to your app's container.
+- Persist the queue; keep credentials out of it.
+- Buffer background events until your observer attaches, and reconcile against
+  `getAllTasks` on launch.
+- Classify failures in one place, back off with jitter, and reset the delays when the
+  connection returns.
+- Refresh the network monitor; don't trust a single instance.
+- Decide what happens when a full body was sent and no answer came back, before it happens
+  in the field.

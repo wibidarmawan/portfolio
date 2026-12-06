@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { NightFooter } from "@/components/night/footer";
 import { NightNav } from "@/components/night/nav";
 import { PageTransition } from "@/components/night/page-transition";
+import { SmoothScroll } from "@/components/night/smooth-scroll";
 import { pageMetadata, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <SmoothScroll />
         <NightNav />
         <div className="flex-1">
           <PageTransition>{children}</PageTransition>

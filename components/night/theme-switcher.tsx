@@ -150,7 +150,7 @@ export function ThemeSwitcher() {
                   <Icon aria-hidden className="size-3.5" />
                   {label}
                 </span>
-                {active && <Check aria-hidden className="size-3.5 text-gold" />}
+                {active && <Check aria-hidden className="size-3.5 text-brand" />}
               </button>
             );
           })}

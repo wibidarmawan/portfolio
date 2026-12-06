@@ -1,24 +1,18 @@
 import { ArrowRight, Mail, Phone } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { cn } from "cn";
 import { EnterSection, MaskWords } from "@/components/night/hero-enter";
 import { HeroTerminal } from "@/components/night/hero-terminal";
 import { Moment } from "@/components/night/moment";
 import { ExperienceTimeline } from "@/components/night/timeline";
 import { GitHubIcon, LinkedInIcon } from "@/components/night/brand-icons";
 import { ShowcaseRow } from "@/components/night/shipped-showcase";
+import { Toolkit } from "@/components/night/toolkit";
 import { Reveal } from "@/components/night/reveal";
-import { compatibility, person, releases, type Platform } from "@/lib/resume";
+import { person, releases } from "@/lib/resume";
 import { absoluteUrl, jsonLd } from "@/lib/site";
 
 const mailto = `mailto:${person.email}`;
-
-const DOT: Record<Platform, string> = {
-  iOS: "bg-ios",
-  Android: "bg-android",
-  Web: "bg-web",
-};
 
 // The three newest shipped apps, as feature rows, with the company and period they came
 // from. The Projects page lists every app.
@@ -57,7 +51,7 @@ export default function About() {
         <Hero />
         <Experience />
         <Shipped />
-        <Toolkit />
+        <ToolkitSection />
       </main>
       <ContactBand />
     </>
@@ -68,50 +62,54 @@ export default function About() {
 
 function Hero() {
   return (
-    <EnterSection aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-      {/* Faint architectural grid fading out from behind the terminal */}
+    // On the page's own ground, with a soft orange glow behind the terminal. The glow is
+    // centred on the terminal and masked to nothing before the hero's foot, and the hero
+    // clips only sideways, so the terminal's halo can spill past its foot instead of being
+    // cut on a line. It slides up under the floating nav pill.
+    <EnterSection
+      aria-labelledby="hero-title"
+      className="relative isolate -mt-[var(--nav-h)] overflow-x-clip pt-[var(--nav-h)]"
+    >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-20 [background-image:linear-gradient(var(--grid-line)_1px,transparent_1px),linear-gradient(90deg,var(--grid-line)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_70%_40%,#000_10%,transparent_70%)]"
+        className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(55%_32%_at_50%_72%,color-mix(in_oklab,var(--brand)_24%,transparent),transparent_75%),radial-gradient(85%_45%_at_50%_75%,color-mix(in_oklab,var(--brand)_10%,transparent),transparent_70%)] [mask-image:linear-gradient(to_bottom,#000_70%,transparent_98%)]"
       />
-      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 pb-20 pt-12 md:px-8 md:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,38.5rem)] lg:gap-14 lg:pb-28 lg:pt-24">
-        <div>
-          <h1
-            id="hero-title"
-            className="text-[clamp(2.5rem,5.4vw,4.15rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]"
+      <div className="mx-auto flex max-w-6xl flex-col items-center px-5 pb-24 pt-14 text-center md:px-8 md:pb-32 md:pt-20">
+        <h1
+          id="hero-title"
+          className="max-w-[16ch] text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]"
+        >
+          <MaskWords text={person.name} />
+        </h1>
+        <p className="m-follow mt-5 text-lg text-fog [--f:0]">
+          {person.role} · {person.location.split(",")[0]}, {person.timezone}
+        </p>
+        <p className="m-follow mt-4 max-w-[38rem] text-[1.0625rem] leading-relaxed text-prose [--f:1]">
+          I build and ship iOS apps end to end — from architecture and SwiftUI interfaces to App
+          Store Connect — and I&apos;ve shipped on Android and the web myself. Explore my work
+          through the terminal or scroll below.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link
+            href="/contact"
+            className="group m-follow press inline-flex h-11 items-center gap-2 rounded-xl bg-snow px-5 text-[0.9375rem] font-medium text-night hover:bg-snow-pure [--f:2]"
           >
-            <MaskWords text={person.name} />
-          </h1>
-          <p className="m-follow mt-5 text-lg text-fog [--f:0]">
-            {person.role} · {person.location.split(",")[0]}, {person.timezone}
-          </p>
-          <p className="m-follow mt-4 max-w-[34rem] text-[1.0625rem] leading-relaxed text-prose [--f:1]">
-            I build and ship iOS apps end to end — from architecture and SwiftUI interfaces to App
-            Store Connect — and I&apos;ve shipped on Android and the web myself. Explore my work
-            through the terminal or scroll below.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/contact"
-              className="group m-follow press inline-flex h-11 items-center gap-2 rounded-lg bg-snow px-5 text-[0.9375rem] font-medium text-night hover:bg-snow-pure [--f:2]"
-            >
-              Contact me
-              <ArrowRight aria-hidden className="m-arrow size-4" />
-            </Link>
-            <Link
-              href="/projects"
-              className="m-follow press inline-flex h-11 items-center rounded-lg border border-line bg-panel px-5 text-[0.9375rem] font-medium text-snow hover:border-line-strong hover:bg-raised [--f:3]"
-            >
-              View projects
-            </Link>
-          </div>
-          <p className="m-follow mt-6 flex items-center gap-2 text-sm text-fog [--f:4]">
-            <span aria-hidden className="size-1.5 rounded-full bg-snow" />
-            Open to senior iOS roles and freelance work
-          </p>
+            Contact me
+            <ArrowRight aria-hidden className="m-arrow size-4" />
+          </Link>
+          <Link
+            href="/projects"
+            className="m-follow press inline-flex h-11 items-center rounded-xl border border-line bg-panel/80 px-5 text-[0.9375rem] font-medium text-snow hover:border-line-strong hover:bg-raised [--f:3]"
+          >
+            View projects
+          </Link>
         </div>
-        <div className="m-settle">
-          <HeroTerminal />
+        {/* The terminal sits in a light frame, tilted back; scrolling straightens and grows it
+            (.hero-tilt in globals.css, tied to the scrollbar). */}
+        <div className="m-settle mt-14 w-full max-w-[50rem] text-left [perspective:1400px] md:mt-16">
+          <div className="hero-tilt rounded-[1.4rem] border border-line bg-panel/70 p-1.5 shadow-[0_30px_80px_-30px_rgb(26_14_8/0.35)] backdrop-blur-sm">
+            <HeroTerminal />
+          </div>
         </div>
       </div>
     </EnterSection>
@@ -135,7 +133,7 @@ function SectionHead({ id, title, lede }: { id: string; title: string; lede: str
 
 function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="border-t border-line">
+    <section id="experience" aria-labelledby="experience-title">
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
         <SectionHead
           id="experience-title"
@@ -155,7 +153,7 @@ function Shipped() {
     <section
       id="shipped"
       aria-labelledby="shipped-title"
-      className="border-t border-line bg-[color-mix(in_oklab,var(--color-gold)_7%,var(--bg))]"
+      className="border-t border-line"
     >
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
         <div className="flex flex-wrap items-end justify-between gap-x-4">
@@ -188,8 +186,7 @@ function Shipped() {
 
 /* ── Toolkit & Education ── */
 
-function Toolkit() {
-  const isPlatform = (label: string) => ["iOS", "Android", "Web"].includes(label);
+function ToolkitSection() {
   return (
     <section id="toolkit" aria-labelledby="toolkit-title" className="border-t border-line">
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
@@ -198,46 +195,7 @@ function Toolkit() {
           title="Toolkit"
           lede="iOS is where I go deepest; Android and the web are where I've shipped too."
         />
-        {/* On first view each platform's colour bar draws out, its skills fade in under it,
-            then the SDKs, Tooling and Education rows slide in. */}
-        <Reveal className="m-bars">
-        <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">
-          {compatibility
-            .filter((c) => isPlatform(c.label))
-            .map((p, i) => (
-              <div key={p.label} style={{ "--i": i } as CSSProperties} className="bg-night p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="flex items-center gap-2 font-medium text-snow">
-                    <span
-                      aria-hidden
-                      className={cn("size-2 rounded-full", DOT[p.label as Platform])}
-                    />
-                    {p.label}
-                  </p>
-                  <span
-                    aria-hidden
-                    className={cn("m-bar h-0.5 w-8 rounded-full", DOT[p.label as Platform])}
-                  />
-                </div>
-                <p className="m-skills mt-4 text-[0.9375rem] leading-relaxed text-prose">{p.value}</p>
-              </div>
-            ))}
-        </div>
-        <dl className="mt-8 divide-y divide-line border-y border-line text-[0.9375rem]">
-          {compatibility
-            .filter((c) => !isPlatform(c.label))
-            .map((r, j) => (
-              <div
-                key={r.label}
-                style={{ "--j": j } as CSSProperties}
-                className="m-row grid gap-x-10 gap-y-1.5 py-4 md:grid-cols-[10rem_1fr]"
-              >
-                <dt className="font-medium text-fog">{r.label}</dt>
-                <dd className="text-prose">{r.value}</dd>
-              </div>
-            ))}
-        </dl>
-        </Reveal>
+        <Toolkit />
       </div>
     </section>
   );
@@ -247,8 +205,13 @@ function Toolkit() {
 
 function ContactBand() {
   return (
-    <section aria-labelledby="contact-title" className="border-t border-line">
-      <div className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
+    <section aria-labelledby="contact-title" className="px-3 py-16 sm:px-5 md:py-24">
+      {/* A dark card in both themes, warmed by a glow from its top right corner. */}
+      <div className="ts-dark relative isolate mx-auto max-w-6xl overflow-hidden rounded-[1.75rem] border border-line bg-night px-6 py-16 sm:px-10 md:px-14 md:py-24">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(60%_70%_at_95%_0%,color-mix(in_oklab,var(--brand)_30%,transparent),transparent_70%),radial-gradient(40%_50%_at_100%_0%,color-mix(in_oklab,var(--brand)_25%,transparent),transparent_70%)]"
+        />
         <Moment
           as="h2"
           id="contact-title"
@@ -261,21 +224,21 @@ function ContactBand() {
         <div className="mt-9 flex flex-wrap gap-3">
           <Link
             href="/contact"
-            className="group press inline-flex h-11 items-center gap-2 rounded-lg bg-snow px-5 text-[0.9375rem] font-medium text-night hover:bg-snow-pure"
+            className="group press inline-flex h-11 items-center gap-2 rounded-xl bg-snow px-5 text-[0.9375rem] font-medium text-night hover:bg-snow-pure"
           >
             Send a message
             <ArrowRight aria-hidden className="m-arrow size-4" />
           </Link>
           <a
             href={mailto}
-            className="press inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-panel px-5 text-[0.9375rem] font-medium text-snow transition-colors hover:border-line-strong hover:bg-raised"
+            className="press inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-panel px-5 text-[0.9375rem] font-medium text-snow transition-colors hover:border-line-strong hover:bg-raised"
           >
             <Mail aria-hidden className="size-4 text-fog" />
             {person.email}
           </a>
           <a
             href={person.phoneHref}
-            className="press inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-panel px-5 text-[0.9375rem] font-medium text-snow transition-colors hover:border-line-strong hover:bg-raised"
+            className="press inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-panel px-5 text-[0.9375rem] font-medium text-snow transition-colors hover:border-line-strong hover:bg-raised"
           >
             <Phone aria-hidden className="size-4 text-fog" />
             {person.phone}
@@ -284,7 +247,7 @@ function ContactBand() {
             href={person.github.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="press inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-panel px-5 text-[0.9375rem] font-medium text-snow transition-colors hover:border-line-strong hover:bg-raised"
+            className="press inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-panel px-5 text-[0.9375rem] font-medium text-snow transition-colors hover:border-line-strong hover:bg-raised"
           >
             <GitHubIcon aria-hidden className="size-4 text-fog" />
             GitHub
@@ -293,7 +256,7 @@ function ContactBand() {
             href={person.linkedin.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="press inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-panel px-5 text-[0.9375rem] font-medium text-snow transition-colors hover:border-line-strong hover:bg-raised"
+            className="press inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-panel px-5 text-[0.9375rem] font-medium text-snow transition-colors hover:border-line-strong hover:bg-raised"
           >
             <LinkedInIcon aria-hidden className="size-4 text-fog" />
             LinkedIn

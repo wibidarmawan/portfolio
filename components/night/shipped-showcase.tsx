@@ -97,7 +97,7 @@ export function ShowcaseRow({ s, flip }: { s: Shipped; flip: boolean }) {
   );
 }
 
-function Panel({ tone = "var(--color-gold)", children }: { tone?: string; children: React.ReactNode }) {
+function Panel({ tone = "var(--color-brand)", children }: { tone?: string; children: React.ReactNode }) {
   return (
     <div className="showcase-panel" style={{ "--tone": tone } as CSSProperties}>
       <span aria-hidden className="showcase-circle" />
