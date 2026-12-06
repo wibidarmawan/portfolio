@@ -12,6 +12,8 @@ export const person = {
   email: "wibid26@gmail.com",
   phone: "+62 852-9881-2266",
   phoneHref: "tel:+6285298812266",
+  github: { handle: "wibidarmawan", url: "https://github.com/wibidarmawan" },
+  linkedin: { handle: "wibidarmawan", url: "https://www.linkedin.com/in/wibidarmawan/" },
   availability:
     "Open to senior iOS roles and freelance iOS work, remote or Jakarta-hybrid.",
 };
@@ -25,89 +27,212 @@ export type Release = {
   newPlatforms: { platform: Platform; since: string }[];
   changes: string[];
   // notes: which of this role's changes belong to the app (indexes into `changes`).
+  // built: what the app is and what you built in it, for the Projects page. Until it's
+  //   filled in, the Projects page falls back to the role's `notes`.
+  // role, period: shown for this app when they differ from the release's (overlapping roles).
   // writeup: the slug of a content/projects/*.mdx file about this app, once one exists.
-  shipped: { name: string; platform: Platform; stack: string; notes: number[]; writeup?: string }[];
+  shipped: {
+    name: string;
+    platform: Platform;
+    role?: string;
+    period?: string;
+    stack: string;
+    notes: number[];
+    built?: string[];
+    writeup?: string;
+    // A public URL (App Store, website), shown as a label beside the name on the Projects page.
+    link?: string;
+    // Home page feature row: one or two sentences, the panel's colour, and its picture: an App
+    // Store screenshot as it is, or a bare device screen (framed: true) drawn inside a phone.
+    summary?: string;
+    tone?: string;
+    visual?: { src: string; alt: string; width: number; height: number; framed?: boolean };
+  }[];
 };
 
-// Newest first. Platforms accumulate from the bottom up.
+// Newest first. Platforms accumulate from the bottom up. Dates and roles follow the CV.
 export const releases: Release[] = [
   {
     id: "tribun",
     company: "Tribun Network",
-    role: "iOS Developer, solo iOS owner",
+    role: "iOS Developer",
     period: "Jun 2025 – now",
     newPlatforms: [],
     changes: [
-      "Own the whole iOS lifecycle: architecture, code, tests, submission and post-release.",
-      "Lead the iOS roadmap with product managers, turning business needs into specs.",
-      "Run App Store Connect end to end: provisioning, certificates, TestFlight and review compliance.",
+      "Since mid-2026, the only iOS engineer: own the whole iOS lifecycle, from architecture, code and tests to App Store submission and post-release maintenance.",
+      "Lead the iOS product roadmap with product managers, turning business requirements into technical specs.",
+      "Run App Store Connect end to end: provisioning profiles, certificates, TestFlight and Apple's review guidelines.",
+      "Led the modularization of TribunX: moved its features into a modular local Swift package (TribunXKit), where TCA feature modules never import each other and open other screens through a shared screen factory.",
+      "Built Tribun NewsRoom from scratch: an offline-first iOS app that lets Tribun's regional journalists file stories, photos and video from the field.",
     ],
     shipped: [
       {
-        name: "National news app for one of Indonesia's largest news networks",
+        name: "TribunX",
         platform: "iOS",
-        stack: "Swift, SwiftUI, MVVM, Fastlane",
-        notes: [0, 1, 2],
+        stack: "Swift, SwiftUI, TCA, SPM, Moya, Firebase",
+        notes: [0, 1, 2, 3],
+        writeup: "tribunx-modularization",
+        link: "https://apps.apple.com/id/app/tribunx/id6448592070",
+        summary:
+          "Tribun Network's national news app. Since mid-2026 I'm its only iOS engineer, and I led its modularization into a local Swift package.",
+        tone: "#1d6fe0",
+        visual: {
+          src: "/images/shipped/tribunx-home.webp",
+          width: 920,
+          height: 2000,
+          framed: true,
+          alt: "TribunX home screen: topic stories, channel shortcuts and the Lagi Ramai Dibahas list of trending stories",
+        },
+      },
+      {
+        name: "Tribun NewsRoom",
+        platform: "iOS",
+        period: "Sep 2026 – now",
+        stack: "Swift, SwiftUI, MVVM, Clean Architecture, Core Data",
+        notes: [4],
+        summary:
+          "An offline-first iOS app I built from scratch, so Tribun's regional journalists can file stories, photos and video from the field.",
+        tone: "#c9a227",
+        visual: {
+          src: "/images/shipped/newsroom.webp",
+          width: 920,
+          height: 2000,
+          framed: true,
+          alt: "Tribun NewsRoom home screen: the reporter's story count, shortcuts to write a story, record audio and upload photos or video, and their coverage history",
+        },
+        built: [
+          "Built it from scratch as the internal field-reporting app for journalists across Tribun's regional newsrooms, released to them as Tribun Sync.",
+          "Made it offline-first: stories, drafts and photo albums save on the device and submit from a queue when the connection returns.",
+          "Sent photos and video through a background upload service that resumes after dropped connections and expired sessions.",
+          "Added a story composer with rich text, location search and voice dictation, in Indonesian and English, on iOS 16 and later.",
+          "Organised it into self-contained feature modules on a clean architecture, with a script that checks the module boundaries.",
+        ],
       },
     ],
   },
   {
     id: "lion-parcel",
     company: "Lion Parcel",
-    role: "Software Engineer, iOS then Frontend",
+    role: "Software Engineer, iOS and Frontend",
     period: "Jun 2022 – Jun 2025",
     newPlatforms: [{ platform: "Web", since: "May 2024" }],
     changes: [
-      "Built a private CocoaPods component library that standardised the iOS design system and cut duplicated UI code.",
-      "Shipped production features end to end with MVVM and Clean Architecture, from spec to App Store.",
-      "Drove code-review standards and unit-test coverage across the iOS team.",
-      "Moved to the frontend team in May 2024 and delivered new Pintoko.com features on modernised UIs.",
+      "Led development of a private CocoaPods library of reusable components that kept the Lion Parcel app's UI consistent.",
+      "Maintained the Lion Parcel customer iOS apps and delivered new features in an Agile team with product, design and backend, using MVVM.",
+      "Reviewed code against the team's coding standards and maintained unit tests to keep the codebase reliable.",
+      "From May 2024, also on the frontend team: built new Pintoko.com features with designers, product managers and backend developers.",
+      "Improved Pintoko.com's interfaces and user experience with current design patterns and best practices.",
     ],
     shipped: [
       {
+        name: "Lion Parcel customer apps",
+        platform: "iOS",
+        role: "Software Engineer, iOS",
+        stack: "Swift, MVVM",
+        notes: [1, 2],
+        link: "https://apps.apple.com/id/app/lion-parcel/id1455977134",
+        summary:
+          "Lion Parcel's customer apps for sending and tracking parcels. I maintained them and shipped new features with product, design and backend.",
+        tone: "#d42027",
+        visual: {
+          src: "/images/shipped/lion-parcel-home.webp",
+          width: 920,
+          height: 2000,
+          framed: true,
+          alt: "Lion Parcel home screen: a promo banner, Pickup and Drop-off, parcel tracking and shortcuts for rates, claims, reports and chat",
+        },
+      },
+      {
         name: "Internal iOS design-system library",
         platform: "iOS",
+        role: "Software Engineer, iOS",
         stack: "Swift, CocoaPods",
-        notes: [0, 1, 2],
+        notes: [0],
       },
       {
         name: "Pintoko.com web frontend",
         platform: "Web",
+        role: "Software Engineer, Frontend",
+        period: "May 2024 – Jun 2025",
         stack: "Vue 3, TypeScript, Tailwind CSS, Quasar",
-        notes: [3],
+        notes: [3, 4],
       },
     ],
   },
   {
     id: "digimaster",
     company: "PT Digimaster Inovasi Cemerlang",
-    role: "Mobile Developer, Android then iOS",
+    role: "Android and iOS Developer",
     period: "May 2021 – May 2022",
     newPlatforms: [
       { platform: "Android", since: "May 2021" },
       { platform: "iOS", since: "Sep 2021" },
     ],
     changes: [
-      "Started on Android: an event-registration app for Catholic churches under Keuskupan Agung Jakarta, with registration, ticket scanning and free courses.",
-      "Moved to iOS in September 2021 and built the 360 Living iOS app from scratch: live transport schedules, utility bills, complaints, news and facility details.",
-      "Turned client requirements into stories with designers, Scrum Masters and backend engineers.",
+      "Built an Android event-registration app for Catholic churches in Keuskupan Agung Jakarta, with event registration, ticket scanning and free courses.",
+      "Added new features to the 360 Living by Bintaro Jaya apps on Android.",
+      "From September 2021, also built the 360 Living by Bintaro Jaya iOS app: real-time transport schedules, utility bills, a complaint system, news, and facility and commercial-place details.",
+      "Turned client requirements into user stories with designers, Scrum Masters and backend developers.",
     ],
     shipped: [
       {
         name: "Keuskupan Agung Jakarta event registration",
         platform: "Android",
+        role: "Android Developer",
         stack: "Kotlin, XML",
-        notes: [0, 2],
+        notes: [0],
       },
       {
         name: "360 Living by Bintaro Jaya",
         platform: "iOS",
+        role: "iOS Developer",
+        period: "Sep 2021 – May 2022",
         stack: "Swift, UIKit, MVVM",
-        notes: [1, 2],
+        notes: [2, 3],
+        link: "https://apps.apple.com/id/app/360-living-by-bintaro-jaya/id1599054185",
       },
     ],
   },
 ];
+
+// Personal projects: built on your own time, outside any employer.
+export type PersonalProject = {
+  name: string;
+  platform: Platform;
+  period: string;
+  summary: string;
+  did: string[];
+  stack: string;
+  // A public URL (App Store, website, repo), shown as a link on the name.
+  link?: string;
+  // The slug of a content/projects/*.mdx file about this project, once one exists.
+  writeup?: string;
+  // Drafts show only in development (`npm run dev`), never on the live site.
+  draft?: boolean;
+};
+
+// Newest first. The section is hidden on the live site until a non-draft entry exists.
+const personalEntries: PersonalProject[] = [
+  {
+    name: "KataX",
+    platform: "Web",
+    period: "Jan 2026",
+    summary: "A Wordle-inspired word game in Indonesian: guess the five-letter word in six tries.",
+    did: [
+      "Built the whole game in Vue 3 and TypeScript: the board, an on-screen keyboard and physical keyboard input.",
+      "Wrote the guess evaluation in two passes over the solution's letter counts, so repeated letters are marked correctly.",
+      "Checked guesses against a dictionary of about 9,000 Indonesian five-letter words, loaded at startup with a small built-in fallback list.",
+      "Saved the game in progress, statistics and win streaks in localStorage, so a reload never loses a game and solved words don't repeat.",
+      "Added tile reveal and row shake animations, a how-to-play guide, and result sharing as an emoji grid through the Web Share API, with a clipboard fallback.",
+    ],
+    stack: "Vue 3, TypeScript, Tailwind CSS, Vite",
+    link: "https://kataxx.netlify.app",
+  },
+];
+
+export const personal = personalEntries.filter(
+  (p) => process.env.NODE_ENV === "development" || !p.draft,
+);
 
 // Platform state per release: shipped before it, first shipped in it, or not yet.
 export type TargetState = "carried" | "new" | "none";
@@ -136,11 +261,11 @@ export const compatibility: { label: string; value: string }[] = [
   {
     label: "iOS",
     value:
-      "Swift, SwiftUI, UIKit, TCA, MVVM, RxSwift, SnapKit, CocoaPods, SPM, Clean Architecture",
+      "Swift, SwiftUI, UIKit, TCA, MVVM, RxSwift, SnapKit, Core Data, Moya, CocoaPods, SPM, Clean Architecture",
   },
   { label: "Android", value: "Kotlin, Java, XML, MVVM, Clean Architecture" },
   { label: "Web", value: "Vue 3, TypeScript, Tailwind CSS, Quasar" },
-  { label: "SDKs", value: "Firebase, Mixpanel, AppsFlyer" },
+  { label: "SDKs", value: "Firebase, Airbridge, Marfeel, Google Mobile Ads, Mixpanel, AppsFlyer" },
   { label: "Tooling", value: "Fastlane, App Store Connect, Git, CI/CD" },
   {
     label: "Education",

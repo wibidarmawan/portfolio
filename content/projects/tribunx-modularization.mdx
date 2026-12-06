@@ -1,0 +1,182 @@
+export const metadata = {
+  title: "Modularizing TribunX",
+  summary:
+    "Splitting a large single-target TCA app into a local Swift package, for faster incremental builds, with no change in behavior or analytics.",
+  date: "2026-12-06",
+  tags: ["Swift", "TCA", "SPM", "Modularization"],
+};
+
+TribunX is Tribun Network's national news app on iOS. By late 2026 it was about 95,000 lines
+of Swift in a single app target, built with SwiftUI and The Composable Architecture (TCA).
+The largest reducer was close to 4,000 lines.
+
+Incremental builds were the daily pain: a one-line change in a feature could take a minute to
+build, because so much of the app recompiled with it.
+
+I planned and carried out the modularization over about a week, in small steps that each left
+the app building and behaving the same.
+
+## Scoping the goal
+
+The request was "faster builds", but modularization only helps one kind. A clean build still
+compiles every module, and most of its time went to SPM dependencies and build phases, not our
+own code. So I split the work into two tracks:
+
+1. **Build settings**, for clean builds: enable compilation caching, skip dSYM generation and
+   the Crashlytics symbol upload on simulator builds, and remove an unused Firebase SDK.
+2. **Modularization**, for incremental builds. It also makes SwiftUI previews build without
+   the app target, and gives us somewhere to put unit tests.
+
+I also defined what would count as failure even if the app still ran:
+
+- a long-lived branch drifting away from `dev`,
+- feature modules importing each other, which would rebuild the same tangled graph inside SPM,
+- any analytics event or parameter changing as a side effect.
+
+## What blocked the split
+
+Three problems had to be solved before any file could move:
+
+1. **Core depended on features.** Networking used account types declared inside features, the
+   event tracker referenced specific screens, and Remote Config decoded models owned by Home.
+2. **Navigation created cycles.** About 20 features built the article screen's reducer
+   directly. Search pushed the article screen and the article screen pushed Search. Swift
+   packages can't have cyclic dependencies.
+3. **Compilation conditions don't reach packages.** The app used `#if RELEASE` to pick
+   production API credentials and to enable one analytics SDK. A package target can't see the
+   app's `SWIFT_ACTIVE_COMPILATION_CONDITIONS`, and SPM can't tell Alpha from Staging. Moved
+   as-is, App Store builds would have sent development credentials, and that SDK would have
+   silently stopped reporting in production.
+
+## Package structure
+
+One local package, `TribunXKit`, with several targets, exposed to the app as a single product.
+Each target has an explicit list of what it may depend on:
+
+| Target | Contents | Depends on |
+| --- | --- | --- |
+| Models | Shared DTOs and domain types, no UI | Foundation only |
+| Networking | API layer, token handling, Remote Config | Models |
+| DesignSystem | Shared views and theming, no TCA | Models |
+| Tracking | Analytics | Models, Networking |
+| Routing | `AppRoute`, `Screen`, `ScreenFactory` | Models |
+| SharedFeatures | TCA features many screens embed: sign-in, comments, web views | The targets above |
+| Feature targets | One per extracted feature: Search, DetailNews | All of the above, **never another feature** |
+
+Home stays in the app target on purpose: it's the composition point where every feature meets.
+
+Why one package with many targets? After adding it to the Xcode project once, a new module is
+just a `Package.swift` edit, and the whole dependency graph lives in one manifest. One package
+per module, or Xcode framework targets, would have meant a manual project change per module
+and constant `.pbxproj` merge conflicts.
+
+## Step 1: Classify before moving
+
+Before creating the package, I mapped every file to its future target in a rules file,
+without moving anything. Then I wrote a boundary checker in Python that indexes the Swift
+declarations and reports every reference that crosses a forbidden edge. Its findings were the
+worklist, and each phase was done when it reported zero.
+
+For the compilation-condition problem, I added a `BuildEnvironment` value that reads the build
+configuration from Info.plist at runtime, which works the same inside packages. At launch, the
+app asserts that it matches the compile-time flags, so a misconfigured scheme fails fast.
+
+File moves went in two commits per target: a rename-only commit, so Git keeps each file's
+history, then a commit with the edits (mostly `public` access control). Both the moves and the
+access-level rewrite were scripted, with tests for the scripts.
+
+## Step 2: A navigation seam
+
+The app still supports iOS 15, so a single `NavigationStack` owned by the app shell wasn't an
+option. Instead, a feature now describes *where* to go, and the app target, which can import
+every feature, builds the screen:
+
+```swift
+// Before: Search constructs the article feature, so it must import it.
+let store = Store(initialState: DetailNewsReducer.State(sourceType: source)) {
+  DetailNewsReducer()
+}
+state.destination = .detailNews(store: store)
+
+// After: Search only describes the destination.
+state.destination = .screen(screens.make(.article(source: source)))
+```
+
+`screens` is a TCA dependency whose live value lives in the app target. The change was small
+because features already pushed detached stores instead of composing child state, so only the
+construction had to move.
+
+Two details mattered. The screen is built in the reducer at tap time, never inside the view's
+destination builder, which re-runs on every render. And detached stores don't inherit
+dependency overrides, so the live factory is registered globally rather than on the root store.
+
+## Step 3: Extracting features
+
+Search was the pilot. Its dependency closure pulled most of the shared layer down with it:
+sign-in, web views, error views and mini-player state became `SharedFeatures`. App services
+backed by Core Data, such as bookmarks and reading history, moved down as narrow client
+interfaces, with the live implementations staying in the app. The article screen
+(`FeatureDetailNews`) followed the same pattern.
+
+The original pilot was a seasonal World Cup feature. Nobody used or edited it any more, so
+extracting it would have bought nothing. I deleted it instead (it can be restored from a tag).
+
+## Gotchas
+
+- **The caption font regressed.** The app overrides SwiftUI's `.caption` with its own
+  typeface. Package targets couldn't see the app's override and fell back to the system font.
+  I gave each target its own copy and added a check for it to the boundary checker.
+- **Line numbers leaked into module interfaces.** `#Preview`, `@Shared` keys and dependency
+  accessors capture their source line. Adding a line above one changed the emitted module, so
+  the whole app recompiled. Moving that code into dedicated files fixed it.
+- **Analytics attribution had to survive the new routing.** Article events depend on the entry
+  point: push notification, deep link or universal link. `AppRoute.article` carries the same
+  source information the old initializer took, and tap events stay in the parent reducer, so
+  the payloads didn't change.
+
+After every step I compared events, parameters and screen names in Firebase DebugView against
+a baseline, and built all four configurations: Debug, Staging, Alpha and Release.
+
+## Results
+
+| Measurement | Before | After | Change |
+| --- | --- | --- | --- |
+| Incremental build, one-line change in Search | ~62 s | 19 s | ~3.3× faster |
+| Clean Debug build, warm compilation cache | 121 s | 36 s | ~3.4× faster |
+| Behavior and analytics payloads | — | Unchanged | No user-facing change |
+
+The first row comes from modularization: editing Search no longer recompiles the app target.
+The second comes from the build-settings track.
+
+The branch lived about a week, merged `dev` in along the way, and landed after a pre-merge
+checklist passed on every configuration.
+
+## Beyond build times
+
+Build speed was the reason to start, but most of the long-term value comes from the
+boundaries themselves:
+
+- **The compiler enforces the architecture.** In one target, nothing stops a networking file
+  from importing a screen. Now a feature that imports another feature doesn't compile, so the
+  rules hold without anyone policing them in code review.
+- **Public APIs are deliberate.** Anything another target uses has to be `public`, so each
+  module's surface is a decision rather than an accident, and implementation details stay
+  internal.
+- **The dependency graph is written down.** `Package.swift` shows exactly what depends on
+  what, instead of it living in people's heads.
+- **Previews are usable again.** A preview in `FeatureSearch` builds that target and its
+  dependencies, not the whole app.
+- **There's a place for tests.** Each target can get its own test target that runs without
+  launching the app. TribunX had no test target before.
+- **Extensions can share code.** `Models` has no UIKit, SwiftUI or TCA dependency, so the
+  widget and notification service extensions can link it instead of duplicating files.
+- **Features are easier to own and remove.** A feature that lives in one target can be
+  reviewed, assigned or deleted as a unit, and new files in the package don't touch the
+  `.pbxproj`, so there are fewer merge conflicts.
+
+It isn't free: TCA `State` and `Action` types need `public` declarations and memberwise
+`public init`s, and cross-feature navigation needs a pattern like the screen factory. For an
+app this size and still growing, that cost was worth paying.
+
+Next up: extracting the video detail feature, and adding unit test targets to the package,
+which the app never had.

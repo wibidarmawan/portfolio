@@ -5,11 +5,13 @@ import { DraftBadge } from "@/components/night/draft-badge";
 import { PageHead } from "@/components/night/page-head";
 import { SharedTitle } from "@/components/night/shared-title";
 import { formatDay, posts } from "@/lib/content";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blog",
   description: "Notes on iOS, Android and web development by Christianto Wibisono Darmawan.",
-};
+  path: "/blog",
+});
 
 export default async function BlogPage() {
   const all = await posts.all();
@@ -34,7 +36,7 @@ export default async function BlogPage() {
                     {formatDay(meta.date)}
                   </time>
                   <span>
-                    <span className="flex flex-wrap items-center gap-2 text-xl font-semibold tracking-[-0.02em] transition-colors group-hover:text-white">
+                    <span className="flex flex-wrap items-center gap-2 text-xl font-semibold tracking-[-0.02em] transition-colors group-hover:text-snow-pure">
                       <SharedTitle id={`/blog/${slug}`}>
                         <span>{meta.title}</span>
                       </SharedTitle>

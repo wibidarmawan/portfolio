@@ -1,0 +1,111 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { ArrowRight } from "lucide-react";
+import { cn } from "cn";
+import { LinkLabel } from "@/components/night/link-label";
+import type { Platform, Release } from "@/lib/resume";
+
+// One home page feature row per shipped app: the words on one side, and on the other a framed
+// panel in the app's own colour with hairline guides, corner marks and a faint circle, the app's
+// screen rising out of its bottom edge. Rows alternate sides on wide screens.
+
+type Shipped = Release["shipped"][number] & {
+  company: string;
+  roleLabel: string;
+  period: string;
+};
+
+const DOT: Record<Platform, string> = { iOS: "bg-ios", Android: "bg-android", Web: "bg-web" };
+
+export function ShowcaseRow({ s, flip }: { s: Shipped; flip: boolean }) {
+  return (
+    <article className="grid overflow-hidden rounded-[1.75rem] border border-line bg-panel p-2 md:grid-cols-2">
+      <div
+        className={cn(
+          "flex flex-col justify-center px-5 py-8 sm:px-8 md:px-12 md:py-14",
+          flip && "md:order-2",
+        )}
+      >
+        <p className="flex items-center gap-3 text-sm">
+          <span className="inline-flex items-center gap-2 font-medium text-snow">
+            <span aria-hidden className={cn("size-2 rounded-full", DOT[s.platform])} />
+            {s.platform}
+          </span>
+          <span className="font-mono text-xs text-fog">{s.period}</span>
+        </p>
+        <h3 className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[clamp(1.6rem,2.6vw,2.1rem)] font-semibold leading-tight tracking-[-0.03em]">
+          {s.name}
+          {s.link && <LinkLabel href={s.link} />}
+        </h3>
+        <p className="mt-2 text-sm text-fog">
+          {s.company} · {s.roleLabel}
+        </p>
+        {s.summary && (
+          <p className="mt-5 max-w-[32rem] text-[1.0625rem] leading-relaxed text-prose">
+            {s.summary}
+          </p>
+        )}
+        <ul className="mt-6 flex flex-wrap gap-1.5">
+          {s.stack.split(", ").map((tech) => (
+            <li
+              key={tech}
+              className="rounded-md border border-line bg-night px-2 py-0.5 font-mono text-[11px] text-dim"
+            >
+              {tech}
+            </li>
+          ))}
+        </ul>
+        {s.writeup && (
+          <Link
+            href={`/projects/${s.writeup}`}
+            className="group mt-7 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-snow"
+          >
+            <span className="m-uline">Read the write-up</span>
+            <ArrowRight aria-hidden className="m-arrow size-4" />
+          </Link>
+        )}
+      </div>
+
+      <Panel tone={s.tone}>
+        {s.visual &&
+          (s.visual.framed ? (
+            <div className="showcase-phone">
+              <div className="showcase-phone__screen">
+                <Image
+                  src={s.visual.src}
+                  alt={s.visual.alt}
+                  width={s.visual.width}
+                  height={s.visual.height}
+                  sizes="270px"
+                  className="w-full"
+                />
+              </div>
+            </div>
+          ) : (
+            <Image
+              src={s.visual.src}
+              alt={s.visual.alt}
+              width={s.visual.width}
+              height={s.visual.height}
+              sizes="280px"
+              className="showcase-shot"
+            />
+          ))}
+      </Panel>
+    </article>
+  );
+}
+
+function Panel({ tone = "var(--color-gold)", children }: { tone?: string; children: React.ReactNode }) {
+  return (
+    <div className="showcase-panel" style={{ "--tone": tone } as CSSProperties}>
+      <span aria-hidden className="showcase-circle" />
+      <span aria-hidden className="showcase-guides" />
+      {(["tl", "tr", "bl", "br"] as const).map((c) => (
+        <span key={c} aria-hidden className={`showcase-mark showcase-mark--${c}`} />
+      ))}
+      <div className="showcase-stage">{children}</div>
+    </div>
+  );
+}

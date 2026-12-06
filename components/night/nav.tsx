@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "cn";
 import { person } from "@/lib/resume";
+import { ThemeSwitcher } from "./theme-switcher";
 
 const LINKS = [
   { href: "/", label: "About" },
@@ -20,20 +21,18 @@ function isCurrent(pathname: string, href: string) {
 export function NightNav() {
   const pathname = usePathname();
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-night/75 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line/80 bg-night/80 backdrop-blur-md">
       <nav aria-label="Primary" className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="flex h-16 items-center justify-between gap-6">
-          <Link href="/" className="whitespace-nowrap text-[0.9375rem] font-semibold tracking-[-0.01em] text-snow">
+        <div className="flex h-16 items-center justify-between gap-4 sm:gap-6">
+          <Link
+            href="/"
+            className="truncate whitespace-nowrap text-[0.9375rem] font-semibold tracking-[-0.01em] text-snow"
+          >
             {person.shortName}
           </Link>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-4">
             <NavLinks pathname={pathname} className="hidden sm:flex" />
-            <Link
-              href="/contact"
-              className="press inline-flex h-9 shrink-0 items-center rounded-lg bg-snow px-3.5 text-sm font-medium text-night hover:bg-white"
-            >
-              Contact
-            </Link>
+            <ThemeSwitcher />
           </div>
         </div>
         <NavLinks pathname={pathname} className="-mx-2.5 -mt-1 flex h-10 sm:hidden" />
@@ -42,8 +41,6 @@ export function NightNav() {
   );
 }
 
-// Words rest bare, brighten and draw a 1px line under them on hover; the current
-// page wears a still 2px bar (Taste Skill: no gliding pill).
 function NavLinks({ pathname, className }: { pathname: string; className?: string }) {
   return (
     <ul className={cn("items-center gap-1 text-sm", className)}>

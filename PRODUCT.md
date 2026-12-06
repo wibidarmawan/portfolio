@@ -42,27 +42,30 @@ iOS-first, cross-platform. Deep, current iOS work (Swift, SwiftUI, App Store Con
 
 ## Evidence on Hand
 
-Confirmed for public use, from the previous site:
+Confirmed for public use, from the previous site and the owner's CV (Experience follows the CV, 2026-11-25):
 
 - **Experience**
-  - Tribun Network, iOS Developer (solo iOS owner), Jun 2025 to present.
-  - Lion Parcel, Software Engineer (iOS, then Frontend from May 2024), Jun 2022 to Jun 2025.
-  - PT Digimaster Inovasi Cemerlang, Mobile Developer (Android, then iOS), May 2021 to May 2022.
+  - Tribun Network, iOS Developer, Jun 2025 to present; the only iOS engineer since mid-2026 (corrected by the owner 2026-12-06: other iOS developers committed until Jul 2026).
+  - Lion Parcel, Software Engineer (iOS), Jun 2022 to Jun 2025; and Software Engineer (Frontend), May 2024 to Jun 2025, in parallel.
+  - PT Digimaster Inovasi Cemerlang, Android Developer, May 2021 to May 2022; and iOS Developer, Sep 2021 to May 2022, in parallel.
 - **Projects**
-  - Tribun Network national news iOS app (sole technical owner).
+  - TribunX, Tribun Network's national news iOS app (name confirmed by the owner 2026-11-25). Stack is TCA in a local SPM package (TribunXKit), Moya and Firebase; no Fastlane in the repo. The modularization (features never import each other, screens open through a shared screen factory) confirmed for public use 2026-12-06. Write-up `content/projects/tribunx-modularization.mdx` (build times, code size and module names included) published by the owner 2026-12-06.
+  - Tribun NewsRoom, released internally as Tribun Sync: offline-first field-reporting iOS app for Tribun's regional journalists, built from scratch, Sep 2026 to present (SwiftUI, MVVM, Clean Architecture, Core Data, background uploads, voice dictation, iOS 16+). Confirmed for public use 2026-12-06.
+  - Lion Parcel customer iOS apps: maintained them and developed new features (confirmed by the owner 2026-11-25).
   - Lion Parcel internal iOS design-system library (CocoaPods).
   - Pintoko.com web frontend modernization (Vue 3, TypeScript, Tailwind, Quasar).
   - 360 Living by Bintaro Jaya residential iOS app (UIKit, MVVM).
   - Keuskupan Agung Jakarta event-registration Android app (Kotlin).
+- **Personal project:** KataX, a Wordle-inspired Indonesian word game (Vue 3, TypeScript, Tailwind, Vite), Jan 2026; a personal side project, confirmed by the owner 2026-12-06. Published 2026-12-06; live at kataxx.netlify.app.
 - **Indie product:** Photobooth, an iOS photobooth product for live events, weddings and brand activations, designed, built and operated solo.
 - **Skills**
-  - iOS: Swift, SwiftUI, UIKit, TCA, MVVM, RxSwift, SnapKit, CocoaPods, SPM, Clean Architecture.
+  - iOS: Swift, SwiftUI, UIKit, TCA, MVVM, RxSwift, SnapKit, Core Data, Moya, CocoaPods, SPM, Clean Architecture.
   - Android: Kotlin, Java, XML.
   - Web: Vue 3, TypeScript, Tailwind CSS, Quasar.
-  - SDKs: Firebase, Mixpanel, AppsFlyer.
+  - SDKs: Firebase, Airbridge, Marfeel, Google Mobile Ads, Mixpanel, AppsFlyer (Airbridge, Marfeel and Google Mobile Ads added from TribunX work, 2026-12-06).
   - Tooling: Fastlane, App Store Connect, Git, CI/CD.
 - **Education:** Sam Ratulangi University, Bachelor of Computer Science, 2015 to 2020.
-- **Contact:** email wibid26@gmail.com; phone +62 852-9881-2266 (approved for public display); Jakarta, Indonesia.
+- **Contact:** email wibid26@gmail.com; phone +62 852-9881-2266 (approved for public display); Jakarta, Indonesia; GitHub github.com/wibidarmawan and LinkedIn linkedin.com/in/wibidarmawan (confirmed by the owner 2026-12-06).
 
 Not on hand. Future work must not invent or display these:
 

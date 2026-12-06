@@ -8,7 +8,7 @@ import { sendMessage, type ContactState } from "./actions";
 const TOPICS = ["Full-time role", "Freelance project", "Something else"];
 
 const field =
-  "w-full rounded-lg border border-line bg-night px-3.5 py-2.5 text-[0.9375rem] text-snow placeholder:text-[#8a8a8a] m-field hover:border-[#3a3a3a] aria-[invalid=true]:border-danger";
+  "w-full rounded-lg border border-line bg-night px-3.5 py-2.5 text-[0.9375rem] text-snow placeholder:text-dim m-field hover:border-line-strong aria-[invalid=true]:border-danger";
 
 export function ContactForm() {
   const [state, action, pending] = useActionState<ContactState, FormData>(sendMessage, { status: "idle" });
@@ -16,7 +16,7 @@ export function ContactForm() {
   if (state.status === "sent") {
     return (
       <div role="status" className="pop rounded-xl border border-line bg-panel p-8">
-        <span className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-[#161616] text-snow">
+        <span className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-raised text-snow">
           <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" className="draw size-5">
             <path d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
@@ -74,7 +74,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={pending}
-          className="press inline-flex h-11 items-center gap-2 rounded-lg bg-snow px-5 text-[0.9375rem] font-medium text-night transition-colors hover:bg-white disabled:cursor-progress disabled:opacity-70"
+          className="press inline-flex h-11 items-center gap-2 rounded-lg bg-snow px-5 text-[0.9375rem] font-medium text-night transition-colors hover:bg-snow-pure disabled:cursor-progress disabled:opacity-70"
         >
           {pending ? (
             <>

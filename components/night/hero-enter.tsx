@@ -8,11 +8,11 @@ import { Fragment, useLayoutEffect, useRef, type ComponentProps } from "react";
 // moment the last line is half way up, and the .m-settle panel settles from .98.
 // The CSS in globals.css does the moving; this only measures lines and starts it.
 
-const WORD_MS = 700;
-const LINE_GAP_MS = 80;
-const MAX_SPREAD_MS = 240;
-const FOLLOW_MS = 520;
-const FOLLOW_GAP_MS = 60;
+const WORD_MS = 480;
+const LINE_GAP_MS = 60;
+const MAX_SPREAD_MS = 180;
+const FOLLOW_MS = 420;
+const FOLLOW_GAP_MS = 45;
 const MARK_MS = 700; // after this the CSS fallback has taken over
 
 declare global {
@@ -60,7 +60,7 @@ export function EnterSection({ children, ...props }: ComponentProps<"section">) 
     }
     const lastLine = Math.max(0, Math.min((tops.length - 1) * LINE_GAP_MS, MAX_SPREAD_MS));
     // With no masked words (a title that morphs in from a list), what follows starts at once.
-    const followAt = words.length ? lastLine + WORD_MS / 2 : 0;
+    const followAt = words.length ? Math.min(200, lastLine + 140) : 0;
     el.style.setProperty("--m-follow-at", `${followAt}ms`);
 
     const followers = el.querySelectorAll(".m-follow").length;

@@ -39,7 +39,7 @@ export function Article({
             href={meta.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="press mt-8 inline-flex h-11 items-center gap-2 rounded-lg bg-snow px-5 text-[0.9375rem] font-medium text-night transition-colors hover:bg-white"
+            className="press mt-8 inline-flex h-11 items-center gap-2 rounded-lg bg-snow px-5 text-[0.9375rem] font-medium text-night transition-colors hover:bg-snow-pure"
           >
             Open the project
             <ArrowUpRight aria-hidden className="size-4" />

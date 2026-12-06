@@ -1,13 +1,16 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
+import { GitHubIcon, LinkedInIcon } from "@/components/night/brand-icons";
 import { PageHead } from "@/components/night/page-head";
 import { person } from "@/lib/resume";
 import { ContactForm } from "./contact-form";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description: "Get in touch with Christianto Wibisono Darmawan about a senior iOS role or a freelance iOS project.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
@@ -37,6 +40,24 @@ export default function ContactPage() {
                 <span>
                   <span className="block text-sm text-fog">Phone</span>
                   <span className="m-link font-medium">{person.phone}</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={person.github.url} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-3">
+                <GitHubIcon aria-hidden className="mt-0.5 size-4 text-fog" />
+                <span>
+                  <span className="block text-sm text-fog">GitHub</span>
+                  <span className="m-link font-medium">{person.github.handle}</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={person.linkedin.url} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-3">
+                <LinkedInIcon aria-hidden className="mt-0.5 size-4 text-fog" />
+                <span>
+                  <span className="block text-sm text-fog">LinkedIn</span>
+                  <span className="m-link font-medium">{person.linkedin.handle}</span>
                 </span>
               </a>
             </li>

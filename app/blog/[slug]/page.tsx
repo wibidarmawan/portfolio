@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Article } from "@/components/night/article";
 import { posts } from "@/lib/content";
+import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/site";
+import { person } from "@/lib/resume";
 
 // Every published post is prerendered at build time (drafts are skipped).
 export async function generateStaticParams() {
@@ -22,7 +24,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await posts.get(slug);
   if (!post) return {};
-  return { title: post.meta.title, description: post.meta.summary };
+  return pageMetadata({
+    title: post.meta.title,
+    description: post.meta.summary,
+    path: `/blog/${slug}`,
+    article: { publishedTime: post.meta.date, tags: post.meta.tags },
+  });
 }
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
@@ -31,11 +38,25 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   if (!post) notFound();
   const others = (await posts.all()).filter((p) => p.slug !== slug);
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.meta.title,
+    description: post.meta.summary,
+    datePublished: post.meta.date,
+    keywords: post.meta.tags?.join(", "),
+    url: absoluteUrl(`/blog/${slug}`),
+    author: { "@type": "Person", name: person.name, url: absoluteUrl("/") },
+  };
+
   return (
-    <Article
-      entry={post}
-      others={others}
-      section={{ href: "/blog", label: "All posts", more: "More posts" }}
-    />
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
+      <Article
+        entry={post}
+        others={others}
+        section={{ href: "/blog", label: "All posts", more: "More posts" }}
+      />
+    </>
   );
 }
