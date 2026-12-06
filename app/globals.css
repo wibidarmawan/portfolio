@@ -774,3 +774,81 @@ a.m-link:is(:hover, :focus-visible),
     animation-duration: 0s;
   }
 }
+
+/* ── Liquid glass (the floating nav) ───────────────────────────────────
+   A smoked glass pill (dark in both themes): a thin tint, a frosted and saturated backdrop, a bright rim that
+   catches light on the top-left and bottom-right, and a soft sheen across the top half.
+   In Chromium the nav also gets data-refract, which adds an SVG lens (#lg-refract, drawn
+   in nav.tsx) so the page behind bends at the pill's edges. */
+.liquid-glass {
+  --lg-tint: 52%;
+  position: relative;
+  isolation: isolate;
+  background: color-mix(in oklab, var(--surface) var(--lg-tint), transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -1px 0 rgb(255 255 255 / 0.04),
+    inset 0 0 18px -6px rgb(255 255 255 / 0.12),
+    0 1px 2px rgb(0 0 0 / 0.18),
+    0 18px 40px -16px rgb(0 0 0 / 0.5);
+}
+/* Over the cream page the glass turns a mid grey, so it takes a deeper tint and the
+   inactive links step up from muted to the prose tone (about 4.7:1 against the glass). */
+[data-theme="light"] .liquid-glass {
+  --lg-tint: 72%;
+  --text-muted: var(--text-prose);
+}
+.liquid-glass[data-refract] {
+  backdrop-filter: url(#lg-refract) blur(6px) saturate(170%) brightness(1.04);
+}
+/* The rim: a 1px gradient ring, brightest at the top-left corner. */
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.5),
+    rgb(255 255 255 / 0.1) 22%,
+    rgb(255 255 255 / 0.04) 55%,
+    rgb(255 255 255 / 0.22)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+/* The sheen: light pooled along the top edge, under the content. */
+.liquid-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 90% at 18% -30%, rgb(255 255 255 / 0.14), transparent 60%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.07), transparent 48%);
+  pointer-events: none;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass {
+    --lg-tint: 92%;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  .liquid-glass[data-refract] {
+    --lg-tint: 100%;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
