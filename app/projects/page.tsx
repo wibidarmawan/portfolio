@@ -1,11 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { cn } from "cn";
 import { DraftBadge } from "@/components/night/draft-badge";
 import { LinkLabel } from "@/components/night/link-label";
 import { Moment } from "@/components/night/moment";
 import { PageHead } from "@/components/night/page-head";
+import { PlatformIcon } from "@/components/night/platform-icon";
 import { SharedTitle } from "@/components/night/shared-title";
 import { formatMonth, projects } from "@/lib/content";
 import { personal, releases, type Platform } from "@/lib/resume";
@@ -17,7 +17,6 @@ export const metadata: Metadata = pageMetadata({
   path: "/projects",
 });
 
-const DOT: Record<Platform, string> = { iOS: "bg-ios", Android: "bg-android", Web: "bg-web" };
 
 // Each shipped app with the role it came from and what he built in it. Uses the app's own
 // `built` description when there is one, so this page doesn't repeat the home page's role bullets.
@@ -165,7 +164,7 @@ function ProjectRow({ name, href, link, platform, period, source, subtitle, did,
     <li className="grid gap-x-10 gap-y-5 border-b border-line py-10 md:grid-cols-[14rem_minmax(0,1fr)] md:py-12">
       <div className="space-y-1.5 text-sm">
         <p className="flex items-center gap-2 font-medium">
-          <span aria-hidden className={cn("size-2 rounded-full", DOT[platform])} />
+          <PlatformIcon platform={platform} />
           {platform}
         </p>
         <p className="font-mono text-xs text-fog">{period}</p>

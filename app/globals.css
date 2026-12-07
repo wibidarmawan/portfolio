@@ -405,9 +405,6 @@
     opacity: var(--k);
     transform: scale(calc(0.4 + var(--k) * 0.6));
   }
-  .is-scrub .m-role-dot {
-    opacity: calc(0.35 + var(--k) * 0.65);
-  }
   .is-scrub .m-role-body {
     opacity: calc(0.45 + var(--k) * 0.55);
     transform: translate3d(calc((1 - var(--k)) * 12px), 0, 0);

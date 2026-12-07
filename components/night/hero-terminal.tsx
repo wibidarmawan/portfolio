@@ -12,6 +12,7 @@ import {
   type MouseEvent,
 } from "react";
 import { cn } from "cn";
+import { PlatformIcon } from "@/components/night/platform-icon";
 import { compatibility, person, releases, type Platform } from "@/lib/resume";
 
 const COMMANDS = [
@@ -28,12 +29,6 @@ const COMMANDS = [
 ] as const;
 
 type CommandName = (typeof COMMANDS)[number];
-
-const DOT: Record<Platform, string> = {
-  iOS: "bg-ios",
-  Android: "bg-android",
-  Web: "bg-web",
-};
 
 const shipped = releases.flatMap((r) =>
   r.shipped.map((s) => ({
@@ -258,7 +253,7 @@ function CommandOutput({
                 <span className="text-dim">{idx + 1}.</span>
                 <span className="font-medium text-snow">{s.name}</span>
                 <span className="inline-flex items-center gap-1.5 text-xs text-fog">
-                  <span aria-hidden className={cn("size-1.5 rounded-full", DOT[s.platform])} />
+                  <PlatformIcon platform={s.platform} className="size-3" />
                   {s.platform}
                 </span>
                 <span className="text-xs text-dim">· {s.company}</span>
@@ -288,10 +283,7 @@ function CommandOutput({
               <div key={row.label} className="grid grid-cols-[5.5rem_1fr] items-baseline gap-2">
                 <span className="inline-flex items-center gap-1.5 text-snow">
                   {isPlatform && (
-                    <span
-                      aria-hidden
-                      className={cn("size-1.5 rounded-full", DOT[row.label as Platform])}
-                    />
+                    <PlatformIcon platform={row.label as Platform} className="size-3" />
                   )}
                   {row.label}
                 </span>
@@ -633,9 +625,10 @@ export function HeroTerminal() {
               ),
             )}
 
-            {/* Active prompt row */}
+            {/* Active prompt row. 16px on touch screens: iOS Safari zooms the page into any
+                input whose text is smaller when it gets focus. */}
             <div className="space-y-1.5">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 pointer-coarse:text-base">
                 <span aria-hidden className="select-none font-semibold text-[var(--term-prompt)]">
                   &gt;
                 </span>

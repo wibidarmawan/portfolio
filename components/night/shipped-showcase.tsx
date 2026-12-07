@@ -5,7 +5,8 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "cn";
 import { Reveal } from "@/components/night/reveal";
 import { LinkLabel } from "@/components/night/link-label";
-import type { Platform, Release } from "@/lib/resume";
+import { PlatformIcon } from "@/components/night/platform-icon";
+import type { Release } from "@/lib/resume";
 
 // One home page feature row per shipped app: the words on one side, and on the other a framed
 // panel in the app's own colour with hairline guides, corner marks and a faint circle, the app's
@@ -25,7 +26,6 @@ type Shipped = Release["shipped"][number] & {
   period: string;
 };
 
-const DOT: Record<Platform, string> = { iOS: "bg-ios", Android: "bg-android", Web: "bg-web" };
 
 const REVEAL_AT = 0.25;
 
@@ -44,7 +44,7 @@ export function ShowcaseRow({ s, flip }: { s: Shipped; flip: boolean }) {
       >
         <p className="m-up flex items-center gap-3 text-sm" style={k(0)}>
           <span className="inline-flex items-center gap-2 font-medium text-snow">
-            <span aria-hidden className={cn("size-2 rounded-full", DOT[s.platform])} />
+            <PlatformIcon platform={s.platform} />
             {s.platform}
           </span>
           <span className="font-mono text-xs text-fog">{s.period}</span>
