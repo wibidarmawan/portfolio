@@ -1,11 +1,20 @@
 import { cn } from "cn";
 import { Scrub } from "@/components/night/scrub";
+import { PlatformIcon } from "@/components/night/platform-icon";
 import type { Platform, Release } from "@/lib/resume";
 
-const DOT: Record<Platform, string> = { iOS: "bg-ios", Android: "bg-android", Web: "bg-web" };
+// One chip per platform: every app this role shipped there, their stacks merged in order.
+function stacksByPlatform(shipped: Release["shipped"]) {
+  const byPlatform = new Map<Platform, Set<string>>();
+  for (const s of shipped) {
+    const tools = byPlatform.get(s.platform) ?? new Set<string>();
+    for (const t of s.stack.split(", ")) tools.add(t);
+    byPlatform.set(s.platform, tools);
+  }
+  return [...byPlatform].map(([platform, tools]) => ({ platform, stack: [...tools].join(", ") }));
+}
 
-// Experience as a rail with a lit node per role, beside the platforms first shipped
-// in that role. Scroll: the rail fills from the top, its tip 60% down the screen, and
+// Experience as a rail with a lit node per role. Scroll: the rail fills from the top, its tip 60% down the screen, and
 // each role lights as the tip reaches it.
 export function ExperienceTimeline({ releases }: { releases: Release[] }) {
   return (
@@ -39,22 +48,7 @@ function Role({ release: r, first }: { release: Release; first: boolean }) {
         <span className="m-role-node size-[5px] rounded-full bg-brand" />
       </span>
 
-      <div className="space-y-2">
-        <p className="font-mono text-sm text-fog">{r.period}</p>
-        {r.newPlatforms.length > 0 && (
-          <ul className="space-y-1">
-            {r.newPlatforms.map((p) => (
-              <li key={p.platform} className="flex items-center gap-2 text-sm">
-                <span aria-hidden className={cn("m-role-dot size-1.5 rounded-full", DOT[p.platform])} />
-                <span>
-                  First shipped on {p.platform}
-                  <span className="text-fog"> · {p.since}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+      <p className="font-mono text-sm text-fog">{r.period}</p>
 
       <div className="m-role-body">
         <h3 className="text-xl font-semibold tracking-[-0.02em]">{r.company}</h3>
@@ -68,16 +62,18 @@ function Role({ release: r, first }: { release: Release; first: boolean }) {
           ))}
         </ul>
         <ul className="mt-5 flex flex-wrap gap-2">
-          {r.shipped.map((s) => (
-            <li
-              key={s.name}
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-xs text-fog"
-            >
-              <span aria-hidden className={cn("size-1.5 rounded-full", DOT[s.platform])} />
-              <span className="font-medium text-snow">{s.platform}</span>
-              {s.stack}
-            </li>
-          ))}
+          {stacksByPlatform(r.shipped).map(({ platform, stack }) => {
+            return (
+              <li
+                key={platform}
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-xs text-fog"
+              >
+                <PlatformIcon platform={platform} />
+                <span className="font-medium text-snow">{platform}</span>
+                {stack}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </li>

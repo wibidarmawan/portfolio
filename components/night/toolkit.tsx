@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "cn";
 import { Reveal } from "@/components/night/reveal";
+import { PlatformIcon } from "@/components/night/platform-icon";
 import {
   compatibility,
   firstShipped,
@@ -101,7 +102,7 @@ function PlatformCard({
     <Reveal className={cn(CARD, "flex flex-col p-6 md:p-7", className)}>
       <div className="m-up flex items-center justify-between gap-3">
         <p className="flex items-center gap-2.5 font-medium text-snow">
-          <span aria-hidden className={cn("size-2 rounded-full", DOT[platform])} />
+          <PlatformIcon platform={platform} className="size-4" />
           {platform}
           {main && (
             <span className="rounded-full border border-line bg-raised px-2.5 py-0.5 text-xs font-normal text-fog">

@@ -49,7 +49,7 @@ Confirmed for public use, from the previous site and the owner's CV (Experience 
   - Lion Parcel, Software Engineer (iOS), Jun 2022 to Jun 2025; and Software Engineer (Frontend), May 2024 to Jun 2025, in parallel.
   - PT Digimaster Inovasi Cemerlang, Android Developer, May 2021 to May 2022; and iOS Developer, Sep 2021 to May 2022, in parallel.
 - **Projects**
-  - TribunX, Tribun Network's national news iOS app (name confirmed by the owner 2026-11-25). Stack is TCA in a local SPM package (TribunXKit), Moya and Firebase; no Fastlane in the repo. The modularization (features never import each other, screens open through a shared screen factory) confirmed for public use 2026-12-06. Write-up `content/projects/tribunx-modularization.mdx` (build times, code size and module names included) published by the owner 2026-12-06.
+  - TribunX, Tribun Network's national news iOS app (name confirmed by the owner 2026-11-25). Stack is TCA in a local SPM package (TribunXKit), Moya and Firebase; no Fastlane in the repo. The modularization (features never import each other, screens open through a shared screen factory) confirmed for public use 2026-12-06. Spec-driven planning (a written spec per feature with goals, non-goals, decisions and open questions, then a plan; living docs of shipped features) confirmed by the owner 2026-12-07; the specs themselves stay private. Write-up `content/projects/tribunx-modularization.mdx` (build times, code size and module names included) published by the owner 2026-12-06.
   - Tribun NewsRoom, released internally as Tribun Sync: offline-first field-reporting iOS app for Tribun's regional journalists, built from scratch, Sep 2026 to present (SwiftUI, MVVM, Clean Architecture, Core Data, background uploads, voice dictation, iOS 16+). Confirmed for public use 2026-12-06. Blog post `content/blog/offline-first-uploads-ios.mdx` (its upload design: background URLSession outbox, retry schedule, reachability refresh, unknown outcomes), drafted from the NewsRoom repo, published by the owner 2026-12-06.
   - Lion Parcel customer iOS apps: maintained them and developed new features (confirmed by the owner 2026-11-25).
   - Lion Parcel internal iOS design-system library (CocoaPods).
@@ -57,13 +57,14 @@ Confirmed for public use, from the previous site and the owner's CV (Experience 
   - 360 Living by Bintaro Jaya residential iOS app (UIKit, MVVM).
   - Keuskupan Agung Jakarta event-registration Android app (Kotlin).
 - **Personal project:** KataX, a Wordle-inspired Indonesian word game (Vue 3, TypeScript, Tailwind, Vite), Jan 2026; a personal side project, confirmed by the owner 2026-12-06. Published 2026-12-06; live at kataxx.netlify.app.
+- **Personal project:** this portfolio (Next.js, React, TypeScript, Tailwind CSS, MDX, shadcn/ui), Nov 2026; listed on the Projects page at the owner's request, 2026-12-07.
 - **Indie product:** Photobooth, an iOS photobooth product for live events, weddings and brand activations, designed, built and operated solo.
 - **Skills**
-  - iOS: Swift, SwiftUI, UIKit, TCA, MVVM, RxSwift, SnapKit, Core Data, Moya, CocoaPods, SPM, Clean Architecture.
+  - iOS: Swift, SwiftUI, UIKit, TCA, MVVM, VIPER, RxSwift, SnapKit, Core Data, Realm, Keychain, URLSession, Alamofire, Moya, CocoaPods, SPM, Clean Architecture (VIPER, Alamofire, Realm and Keychain confirmed by the owner 2026-12-07; URLSession from the NewsRoom upload work).
   - Android: Kotlin, Java, XML.
-  - Web: Vue 3, TypeScript, Tailwind CSS, Quasar.
+  - Web: Vue 3, Next.js, React, TypeScript, Tailwind CSS, Quasar, Vite, MDX, shadcn/ui (Vite from KataX; Next.js, React, MDX and shadcn/ui from this portfolio; both added 2026-12-07).
   - SDKs: Firebase, Airbridge, Marfeel, Google Mobile Ads, Mixpanel, AppsFlyer (Airbridge, Marfeel and Google Mobile Ads added from TribunX work, 2026-12-06).
-  - Tooling: Fastlane, App Store Connect, Git, CI/CD.
+  - Tooling: Fastlane, App Store Connect, TestFlight, Git, CI/CD, Jira, Figma (TestFlight added 2026-12-07; Jira and Figma confirmed by the owner 2026-12-07).
 - **Education:** Sam Ratulangi University, Bachelor of Computer Science, 2015 to 2020.
 - **Contact:** email wibid26@gmail.com; phone +62 852-9881-2266 (approved for public display); Jakarta, Indonesia; GitHub github.com/wibidarmawan and LinkedIn linkedin.com/in/wibidarmawan (confirmed by the owner 2026-12-06).
 

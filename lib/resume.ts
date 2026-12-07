@@ -23,8 +23,6 @@ export type Release = {
   company: string;
   role: string;
   period: string;
-  // Platforms first shipped in this role, in the order they arrived.
-  newPlatforms: { platform: Platform; since: string }[];
   changes: string[];
   // notes: which of this role's changes belong to the app (indexes into `changes`).
   // built: what the app is and what you built in it, for the Projects page. Until it's
@@ -50,17 +48,17 @@ export type Release = {
   }[];
 };
 
-// Newest first. Platforms accumulate from the bottom up. Dates and roles follow the CV.
+// Newest first. Dates and roles follow the CV.
 export const releases: Release[] = [
   {
     id: "tribun",
     company: "Tribun Network",
     role: "iOS Developer",
     period: "Jun 2025 – now",
-    newPlatforms: [],
     changes: [
       "The only iOS engineer: own the whole iOS lifecycle, from architecture, code and tests to App Store submission and post-release maintenance.",
       "Lead the iOS product roadmap with product managers, turning business requirements into technical specs.",
+      "Use spec-driven development: each feature starts as a written spec (goals, non-goals, decisions and open questions for product) before any code, and keeps a living doc of how it works once shipped.",
       "Run App Store Connect end to end: provisioning profiles, certificates, TestFlight and Apple's review guidelines.",
       "Led the modularization of TribunX: moved its features into a modular local Swift package (TribunXKit), where TCA feature modules never import each other and open other screens through a shared screen factory.",
       "Built Tribun NewsRoom from scratch: an offline-first iOS app that lets Tribun's regional journalists file stories, photos and video from the field.",
@@ -70,7 +68,7 @@ export const releases: Release[] = [
         name: "TribunX",
         platform: "iOS",
         stack: "Swift, SwiftUI, TCA, SPM, Moya, Firebase",
-        notes: [0, 1, 2, 3],
+        notes: [0, 1, 2, 3, 4],
         writeup: "tribunx-modularization",
         link: "https://apps.apple.com/id/app/tribunx/id6448592070",
         summary:
@@ -89,7 +87,7 @@ export const releases: Release[] = [
         platform: "iOS",
         period: "Sep 2026 – now",
         stack: "Swift, SwiftUI, MVVM, Clean Architecture, Core Data",
-        notes: [4],
+        notes: [5],
         summary:
           "An offline-first iOS app I built from scratch, so Tribun's regional journalists can file stories, photos and video from the field.",
         tone: "#c9a227",
@@ -115,7 +113,6 @@ export const releases: Release[] = [
     company: "Lion Parcel",
     role: "Software Engineer, iOS and Frontend",
     period: "Jun 2022 – Jun 2025",
-    newPlatforms: [{ platform: "Web", since: "May 2024" }],
     changes: [
       "Led development of a private CocoaPods library of reusable components that kept the Lion Parcel app's UI consistent.",
       "Maintained the Lion Parcel customer iOS apps and delivered new features in an Agile team with product, design and backend, using MVVM.",
@@ -164,10 +161,6 @@ export const releases: Release[] = [
     company: "PT Digimaster Inovasi Cemerlang",
     role: "Android and iOS Developer",
     period: "May 2021 – May 2022",
-    newPlatforms: [
-      { platform: "Android", since: "May 2021" },
-      { platform: "iOS", since: "Sep 2021" },
-    ],
     changes: [
       "Built an Android event-registration app for Catholic churches in Keuskupan Agung Jakarta, with event registration, ticket scanning and free courses.",
       "Added new features to the 360 Living by Bintaro Jaya apps on Android.",
@@ -214,6 +207,20 @@ export type PersonalProject = {
 // Newest first. The section is hidden on the live site until a non-draft entry exists.
 const personalEntries: PersonalProject[] = [
   {
+    name: "This portfolio",
+    platform: "Web",
+    period: "Nov 2026",
+    summary: "The site you're on: my portfolio, built in Next.js with an interactive terminal on the home page.",
+    did: [
+      "Built it on the Next.js App Router with React and TypeScript, styled with Tailwind CSS and shadcn/ui components.",
+      "Made the home page terminal: commands for experience, projects, skills and contact, with Tab autocomplete, a ghost suggestion as you type and ↑/↓ history.",
+      "Wrote the projects and blog in MDX, so adding a file adds a page, each with its own generated share image.",
+      "Added a contact form on a server action that validates every field, ignores bots through a hidden field and sends through Resend.",
+      "Animated it with smooth scrolling, scroll-driven reveals and page transitions on React's View Transitions; under reduced motion the page stands still and transitions become short fades.",
+    ],
+    stack: "Next.js, React, TypeScript, Tailwind CSS, MDX, shadcn/ui",
+  },
+  {
     name: "KataX",
     platform: "Web",
     period: "Jan 2026",
@@ -234,23 +241,6 @@ export const personal = personalEntries.filter(
   (p) => process.env.NODE_ENV === "development" || !p.draft,
 );
 
-// Platform state per release: shipped before it, first shipped in it, or not yet.
-export type TargetState = "carried" | "new" | "none";
-
-export function targetsFor(index: number): Record<Platform, TargetState> {
-  const state = { iOS: "none", Android: "none", Web: "none" } as Record<
-    Platform,
-    TargetState
-  >;
-  // Walk from the oldest release up to this one.
-  for (let i = releases.length - 1; i >= index; i--) {
-    for (const { platform } of releases[i].newPlatforms) {
-      state[platform] = i === index ? "new" : "carried";
-    }
-  }
-  return state;
-}
-
 export const firstShipped: Record<Platform, string> = {
   Android: "2021",
   iOS: "2021",
@@ -261,8 +251,11 @@ export const firstShipped: Record<Platform, string> = {
 // in step: every iOS skill listed there appears in exactly one group here.
 export const iosToolkit: { label: string; items: string[] }[] = [
   { label: "Language and UI", items: ["Swift", "SwiftUI", "UIKit", "SnapKit"] },
-  { label: "Architecture", items: ["TCA", "MVVM", "Clean Architecture", "RxSwift"] },
-  { label: "Data and networking", items: ["Core Data", "Moya"] },
+  { label: "Architecture", items: ["TCA", "MVVM", "VIPER", "Clean Architecture", "RxSwift"] },
+  {
+    label: "Data and networking",
+    items: ["Core Data", "Realm", "Keychain", "URLSession", "Alamofire", "Moya"],
+  },
   { label: "Packages", items: ["SPM", "CocoaPods"] },
 ];
 
@@ -270,12 +263,15 @@ export const compatibility: { label: string; value: string }[] = [
   {
     label: "iOS",
     value:
-      "Swift, SwiftUI, UIKit, TCA, MVVM, RxSwift, SnapKit, Core Data, Moya, CocoaPods, SPM, Clean Architecture",
+      "Swift, SwiftUI, UIKit, TCA, MVVM, VIPER, RxSwift, SnapKit, Core Data, Realm, Keychain, URLSession, Alamofire, Moya, CocoaPods, SPM, Clean Architecture",
   },
   { label: "Android", value: "Kotlin, Java, XML, MVVM, Clean Architecture" },
-  { label: "Web", value: "Vue 3, TypeScript, Tailwind CSS, Quasar" },
+  {
+    label: "Web",
+    value: "Vue 3, Next.js, React, TypeScript, Tailwind CSS, Quasar, Vite, MDX, shadcn/ui",
+  },
   { label: "SDKs", value: "Firebase, Airbridge, Marfeel, Google Mobile Ads, Mixpanel, AppsFlyer" },
-  { label: "Tooling", value: "Fastlane, App Store Connect, Git, CI/CD" },
+  { label: "Tooling", value: "Fastlane, App Store Connect, TestFlight, Git, CI/CD, Jira, Figma" },
   {
     label: "Education",
     value: "Sam Ratulangi University, Bachelor of Computer Science, 2015 – 2020",
